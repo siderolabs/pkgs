@@ -1,0 +1,54 @@
+name: solarflare-onload-pkg
+variant: scratch
+shell: /bin/bash
+dependencies:
+  - stage: base
+  - stage: kernel-build
+  - image: "{{ .LLVM_IMAGE }}:{{ .TOOLS_REV }}"
+steps:
+  - sources:
+      - url: https://www.amd.com/content/dam/amd/en/support/downloads/solarflare/onload/openonload/{{ .solarflare_onload_version | replace "." "-" }}/SF-109585-LS-52-OpenOnload-Release-Package.zip
+        destination: onload.zip
+        sha256: "{{ .solarflare_onload_sha256 }}"
+        sha512: "{{ .solarflare_onload_sha512 }}"
+    env:
+      ARCH: {{ if eq .ARCH "aarch64"}}arm64{{ else if eq .ARCH "x86_64" }}x86{{ else }}unsupported{{ end }}
+      LLVM: 1
+    prepare:
+      - |
+        unzip -q onload.zip onload-{{ .solarflare_onload_version }}.tgz
+        tar xf onload-{{ .solarflare_onload_version }}.tgz --strip-components=1
+      - |
+        # Linux 7.3+ no longer exports tcp_set_state()
+        patch -p1 </pkg/patches/tcp-set-state.patch
+        # Linux 7.x renamed the time snapshot API
+        patch -p1 </pkg/patches/ktime-snapshot.patch
+    build:
+      - |
+        KVER=$(cat /src/include/config/kernel.release)
+        mkdir -p /lib/modules/${KVER}
+        ln -sfn /src /lib/modules/${KVER}/build
+
+        # kernel-compat.h provides strncpy() and rdmsrl() removed in Linux 7.x,
+        # -Wno-format-truncation keeps the kernel compat probes working with clang
+        export KCFLAGS="-Wno-format-truncation -include /pkg/files/kernel-compat.h"
+
+        ./scripts/onload_build --kernel --kernelver ${KVER}
+    install:
+      - |
+        KVER=$(cat /src/include/config/kernel.release)
+        mkdir -p /rootfs/usr/lib/modules/${KVER}/
+        cp /src/modules.order /rootfs/usr/lib/modules/${KVER}/
+        cp /src/modules.builtin /rootfs/usr/lib/modules/${KVER}/
+        cp /src/modules.builtin.modinfo /rootfs/usr/lib/modules/${KVER}/
+
+        make -C /src M=$(echo $(pwd)/build/*_linux-${KVER}) modules_install INSTALL_MOD_PATH=/rootfs/usr INSTALL_MOD_DIR=extras INSTALL_MOD_STRIP=1
+    test:
+      - |
+        # https://www.kernel.org/doc/html/v4.15/admin-guide/module-signing.html#signed-modules-and-stripping
+        find /rootfs/usr/lib/modules -name '*.ko' -exec grep -FL '~Module signature appended~' {} \+
+      - |
+        fhs-validator /rootfs
+finalize:
+  - from: /rootfs
+    to: /

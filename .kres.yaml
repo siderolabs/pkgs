@@ -94,6 +94,7 @@ spec:
     - nvidia-open-gpu-kernel-modules-production-pkg
     - nvidia-tegra-nvgpu-pkg
     - px-fuse-pkg
+    - solarflare-onload-pkg
     - tenstorrent-pkg
     - xdma-driver-pkg
     - zfs-pkg

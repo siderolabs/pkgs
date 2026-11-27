@@ -1,0 +1,157 @@
+Support the Linux 7.x time snapshot API in the sfc driver
+
+Linux 7.x renamed ktime_get_snapshot() to ktime_get_snapshot_id() and the
+real/raw fields of struct system_time_snapshot to systime/monoraw (and
+sys_realtime of struct system_device_crosststamp to sys_systime). Use the
+new names and map them back to the old ones on older kernels.
+
+Backport of the equivalent change in Xilinx-CNS/onload:
+https://github.com/Xilinx-CNS/onload/commit/51dbf861c3081601c8b835e0f848ad579b8b71dc
+
+diff --git a/src/driver/linux_net/drivers/net/ethernet/sfc/kernel_compat.h b/src/driver/linux_net/drivers/net/ethernet/sfc/kernel_compat.h
+index b2a5031..b3f2daa 100644
+--- a/src/driver/linux_net/drivers/net/ethernet/sfc/kernel_compat.h
++++ b/src/driver/linux_net/drivers/net/ethernet/sfc/kernel_compat.h
+@@ -843,30 +843,25 @@ unsigned int cpumask_local_spread(unsigned int i, int node);
+ 
+ #include <linux/pps_kernel.h>
+ 
+-#ifdef EFX_NEED_KTIME_GET_SNAPSHOT
+-/* simplified structure for systems which don't have a kernel definition
+- * we only need a couple of fields and layout doesn't matter for this usage */
+-struct system_time_snapshot {
+-	ktime_t			real;
+-	ktime_t			raw;
+-};
+-
+-static inline void ktime_get_snapshot(struct system_time_snapshot *systime_snapshot)
+-{
+-	struct timespec64 ts_real;
+-	struct timespec64 ts_raw = {};
++#include <linux/timekeeping.h>
+ 
+-#ifdef CONFIG_NTP_PPS
+-	getnstime_raw_and_real(&ts_raw, &ts_real);
+-#else
+-	getnstimeofday(&ts_real);
++#ifdef EFX_NEED_SYSTEM_TIME_SNAPSHOT_SYSTIME
++#define systime real
++#endif
++#ifdef EFX_NEED_SYSTEM_TIME_SNAPSHOT_MONORAW
++#define monoraw raw
++#endif
++#ifdef EFX_NEED_SYSTEM_DEVICE_CROSSTSTAMP_SYS_SYSTIME
++#define sys_systime sys_realtime
+ #endif
+ 
+-	systime_snapshot->real = timespec64_to_ktime(ts_real);
+-	systime_snapshot->raw = timespec64_to_ktime(ts_raw);
++#ifdef EFX_NEED_KTIME_GET_SNAPSHOT_ID
++static inline void ktime_get_snapshot_id(clockid_t clock_id,
++					 struct system_time_snapshot *systime_snapshot)
++{
++	if (clock_id == CLOCK_REALTIME)
++		ktime_get_snapshot(systime_snapshot);
+ }
+-#else
+-#include <linux/timekeeping.h>
+ #endif
+ 
+ #include <linux/ptp_clock_kernel.h>
+diff --git a/src/driver/linux_net/drivers/net/ethernet/sfc/kernel_compat.sh b/src/driver/linux_net/drivers/net/ethernet/sfc/kernel_compat.sh
+index f2bf416..19a6154 100755
+--- a/src/driver/linux_net/drivers/net/ethernet/sfc/kernel_compat.sh
++++ b/src/driver/linux_net/drivers/net/ethernet/sfc/kernel_compat.sh
+@@ -44,7 +44,10 @@ EFX_NEED_KTIME_COMPARE			nsymbol	ktime_compare		include/linux/ktime.h
+ EFX_NEED_RTC_TIME64_TO_TM		nsymbol	rtc_time64_to_tm	include/linux/rtc.h
+ EFX_NEED_SET_NORMALIZED_TIMESPEC	custom
+ EFX_NEED_PTP_CLOCK_PPSUSR		custom
+-EFX_NEED_KTIME_GET_SNAPSHOT		nsymbol	ktime_get_snapshot	include/linux/timekeeping.h
++EFX_NEED_KTIME_GET_SNAPSHOT_ID		nsymbol	ktime_get_snapshot_id	include/linux/timekeeping.h
++EFX_NEED_SYSTEM_TIME_SNAPSHOT_SYSTIME	nmember	struct_system_time_snapshot	systime	include/linux/timekeeping.h
++EFX_NEED_SYSTEM_TIME_SNAPSHOT_MONORAW	nmember	struct_system_time_snapshot	monoraw	include/linux/timekeeping.h
++EFX_NEED_SYSTEM_DEVICE_CROSSTSTAMP_SYS_SYSTIME	nmember	struct_system_device_crosststamp	sys_systime	include/linux/timekeeping.h
+ EFX_HAVE_PTP_CLOCK_GETTIMEX64		member	struct_ptp_clock_info gettimex64	include/linux/ptp_clock_kernel.h
+ EFX_NEED_SCALED_PPM_TO_PPB		nsymbol scaled_ppm_to_ppb		include/linux/ptp_clock_kernel.h
+ EFX_NEED_SKB_FRAG_OFF			nsymbol	skb_frag_off		include/linux/skbuff.h
+diff --git a/src/driver/linux_net/drivers/net/ethernet/sfc/ptp.c b/src/driver/linux_net/drivers/net/ethernet/sfc/ptp.c
+index e1958f9..77b7b84 100644
+--- a/src/driver/linux_net/drivers/net/ethernet/sfc/ptp.c
++++ b/src/driver/linux_net/drivers/net/ethernet/sfc/ptp.c
+@@ -1246,25 +1246,25 @@ static void efx_ptp_send_times(struct efx_nic *efx,
+ 	struct timespec64 ts_real;
+ 	ktime_t limit;
+ 
+-	ktime_get_snapshot(&now);
++	ktime_get_snapshot_id(CLOCK_REALTIME, &now);
+ 	/* Initialise ts_real in case the MC is very fast and the while loop
+ 	 * below is skipped.
+ 	 */
+-	ts_real = ktime_to_timespec64(now.real);
+-	limit = ktime_add_ns(now.real, SYNCHRONISE_PERIOD_NS);
++	ts_real = ktime_to_timespec64(now.systime);
++	limit = ktime_add_ns(now.systime, SYNCHRONISE_PERIOD_NS);
+ 
+ 	/* Write host time for specified period or until MC is done */
+-	while ((ktime_compare(now.real, limit) < 0) &&
++	while ((ktime_compare(now.systime, limit) < 0) &&
+ 	       READ_ONCE(*mc_running) && !READ_ONCE(mcdi_data->done)) {
+ 		ktime_t update_time;
+ 		unsigned int host_time;
+ 
+ 		/* Don't update continuously to avoid saturating the PCIe bus */
+-		update_time = ktime_add_ns(now.real,
++		update_time = ktime_add_ns(now.systime,
+ 					   SYNCHRONISATION_GRANULARITY_NS);
+ 		do {
+-			ktime_get_snapshot(&now);
+-		} while ((ktime_compare(now.real, update_time) < 0) &&
++			ktime_get_snapshot_id(CLOCK_REALTIME, &now);
++		} while ((ktime_compare(now.systime, update_time) < 0) &&
+ 			 READ_ONCE(*mc_running));
+ 
+ 		/* Synchronize against the MCDI completion to ensure we don't
+@@ -1274,10 +1274,10 @@ static void efx_ptp_send_times(struct efx_nic *efx,
+ 		spin_lock_bh(&mcdi_data->done_lock);
+ 
+ 		/* Read time again to make sure we're as up-to-date as possible */
+-		ktime_get_snapshot(&now);
++		ktime_get_snapshot_id(CLOCK_REALTIME, &now);
+ 
+ 		/* Synchronise NIC with single word of time only */
+-		ts_real = ktime_to_timespec64(now.real);
++		ts_real = ktime_to_timespec64(now.systime);
+ 		host_time = (ts_real.tv_sec << MC_NANOSECOND_BITS |
+ 			     ts_real.tv_nsec);
+ 
+@@ -1288,7 +1288,7 @@ static void efx_ptp_send_times(struct efx_nic *efx,
+ 		spin_unlock_bh(&mcdi_data->done_lock);
+ 	}
+ 	*last_time_real = ts_real;
+-	*last_time_raw = ktime_to_timespec64(now.raw);
++	*last_time_raw = ktime_to_timespec64(now.monoraw);
+ #ifdef CONFIG_DEBUG_FS
+ 	ptp->last_sync_time_host = (unsigned int)ts_real.tv_nsec;
+ #endif
+@@ -1723,9 +1723,9 @@ int efx_x4_ptp_synchronize(struct efx_nic *efx, unsigned int num_readings)
+ 		}
+ 	}
+ 
+-	ktime_get_snapshot(&last_time);
+-	last_time_real = ktime_to_timespec64(last_time.real);
+-	last_time_raw = ktime_to_timespec64(last_time.raw);
++	ktime_get_snapshot_id(CLOCK_REALTIME, &last_time);
++	last_time_real = ktime_to_timespec64(last_time.systime);
++	last_time_raw = ktime_to_timespec64(last_time.monoraw);
+ 
+ 	if (ngood == 0) {
+ 		rc = -EAGAIN;
+@@ -2880,7 +2880,7 @@ static int efx_phc_getcrosststamp(struct ptp_clock_info *ptp,
+ 		return rc;
+ 
+ 	cts->device = timespec64_to_ktime(ptp_data->last_mc_time);
+-	cts->sys_realtime = timespec64_to_ktime(ptp_data->last_host_time_real);
++	cts->sys_systime = timespec64_to_ktime(ptp_data->last_host_time_real);
+ 	cts->sys_monoraw = timespec64_to_ktime(ptp_data->last_host_time_raw);
+ 	return 0;
+ }

@@ -144,6 +144,7 @@ TARGETS += nvidia-open-gpu-kernel-modules-new-feature-pkg
 TARGETS += nvidia-open-gpu-kernel-modules-production-pkg
 TARGETS += nvidia-tegra-nvgpu-pkg
 TARGETS += px-fuse-pkg
+TARGETS += solarflare-onload-pkg
 TARGETS += tenstorrent-pkg
 TARGETS += xdma-driver-pkg
 TARGETS += zfs-pkg

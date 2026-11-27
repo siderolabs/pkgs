@@ -1,0 +1,59 @@
+Replace tcp_set_state() on kernels which do not export it
+
+Linux 7.3 no longer exports tcp_set_state(). Rebuild its TCP_CLOSE path
+from the protocol operations (unhash, put_port) and publish the state with
+a release store, so the OS socket still releases its port after a failed
+connect(). A kprobe based address lookup is not usable because the kernel
+seals the ENDBR of tcp_set_state() when IBT is enabled.
+
+diff --git a/src/driver/linux_onload/ossock_calls.c b/src/driver/linux_onload/ossock_calls.c
+index 5fea264..18a434e 100644
+--- a/src/driver/linux_onload/ossock_calls.c
++++ b/src/driver/linux_onload/ossock_calls.c
+@@ -980,6 +980,21 @@ efab_tcp_helper_os_sock_accept(ci_private_t* priv, void *arg)
+ 
+ 
+ 
++#ifndef EFRM_HAVE_TCP_SET_STATE
++/* Equivalent of tcp_set_state(sk, TCP_CLOSE) for kernels which do not export
++ * tcp_set_state(): unhash the socket and release its port through the
++ * protocol operations, then publish the new state. */
++static void oo_tcp_set_state_close(struct sock *sk)
++{
++  sk->sk_prot->unhash(sk);
++  if( inet_csk(sk)->icsk_bind_hash &&
++      !(sk->sk_userlocks & SOCK_BINDPORT_LOCK) )
++    sk->sk_prot->put_port(sk);
++  smp_store_release(&sk->sk_state, TCP_CLOSE);
++}
++#endif
++
++
+ int efab_tcp_helper_set_tcp_close_os_sock(tcp_helper_resource_t *thr,
+                                           oo_sp sock_id)
+ {
+@@ -992,7 +1007,11 @@ int efab_tcp_helper_set_tcp_close_os_sock(tcp_helper_resource_t *thr,
+   sock = get_linux_socket(ep);
+   if( sock == NULL )
+     return  -EINVAL;
++#ifdef EFRM_HAVE_TCP_SET_STATE
+   tcp_set_state(sock->sk, TCP_CLOSE);
++#else
++  oo_tcp_set_state_close(sock->sk);
++#endif
+   put_linux_socket(sock);
+   return 0;
+ }
+diff --git a/src/driver/linux_resource/kernel_compat.sh b/src/driver/linux_resource/kernel_compat.sh
+index 7d47448..f0103ed 100755
+--- a/src/driver/linux_resource/kernel_compat.sh
++++ b/src/driver/linux_resource/kernel_compat.sh
+@@ -19,6 +19,8 @@ EFRM_HAVE_REINIT_COMPLETION	symbol	reinit_completion	include/linux/completion.h
+ 
+ EFRM_HAVE_NEW_KALLSYMS	export	kallsyms_on_each_symbol	include/linux/kallsyms.h	kernel/kallsyms.c
+ 
++EFRM_HAVE_TCP_SET_STATE	export	tcp_set_state	include/net/tcp.h	net/ipv4/tcp.c
++
+ EFRM_HAVE_TASK_NSPROXY	symbol	task_nsproxy	include/linux/nsproxy.h
+ 
+ EFRM_HAVE_MSG_ITER	memtype	struct_msghdr	msg_iter	include/linux/socket.h	struct iov_iter

@@ -289,6 +289,11 @@ vars:
   socat_sha256: 06602ffd591e98c75b3dc1d66f0f19136cc666b0b2d95caad987d6ab2cb28097
   socat_sha512: cd5f88a347fc7ea9431e235d7151d2007cd37143132eea625f7520b68e703e4c95f99fe6959869b3f0300633f039f666850cf3b0e26d43affd540967a119a3f3
 
+  # https://www.amd.com/en/support/downloads/solarflare-downloads.html/ethernet-adapters/solarflare/x4-series.html
+  solarflare_onload_version: 9.2.1.70
+  solarflare_onload_sha256: 92188d279b7e63af0727025cf537351b543be380dd73414d9b09bca5c1d64877
+  solarflare_onload_sha512: 701ae567aa4d35b6bb94947b12f5c583303af57b32618b12007ce08e26a296e9733f8ec454d00461f27725099c16774ac49f306e59947947d8a22c869fc356be
+
   # renovate: datasource=git-tags depName=https://gitlab.gnome.org/GNOME/json-glib.git
   json_glib_version: 1.10.8
   json_glib_sha256: 55c5c141a564245b8f8fbe7698663c87a45a7333c2a2c56f06f811ab73b212dd
