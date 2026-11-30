@@ -7,7 +7,7 @@ vars:
   TOOLS_PREFIX: ghcr.io/siderolabs/
   TOOLS_REV: v1.15.0-alpha.0-20-g8bb1115
   LLVM_IMAGE: ghcr.io/siderolabs/llvm
-  RUSTC_IMAGE: ghcr.io/siderolabs/rustc:v1.15.0-alpha.0-5-g5263a0f
+  RUSTC_IMAGE: ghcr.io/siderolabs/rustc:v1.15.0-alpha.0-6-g824b57a
 
   # renovate: datasource=github-releases depName=containernetworking/plugins
   cni_version: v1.10.0
@@ -101,9 +101,9 @@ vars:
   iptables_sha512: 3aefd76ca60d00f46ba4d6f39cbcfdc60517d03b6714da25dcd67542f6f4eea8d82c4855bdd9124efe18b769f41951772b8340a6eda75b85f8dd52b2289b145b
 
   # renovate: datasource=git-refs versioning=git depName=https://github.com/ipxe/ipxe.git
-  ipxe_ref: b847e5f0734f6130c6ee1a4cacdcff508e7aaa3e
-  ipxe_sha256: 51128fd87e2d3004a1a970f53391e67f4bbe6fedb1123996bde05d9726377d9d
-  ipxe_sha512: cf3881b6bde993a3b8b29462def693d5817e51f76c8a97628d0944847d651a27004f965bc907983690fe2883c27468c232bc39740e4bee670d2f408253dae042
+  ipxe_ref: 21f9cda4d5fdaa3ccb211bdc1e19ecad391fd6af
+  ipxe_sha256: e5f1432860090aabc78ca5b963c3978d6ed2e12be121715d51efd5d2012b5583
+  ipxe_sha512: af4538b0d5d3382dc9478edb960d3f05defc31f231f37a9a9fae8c5bcea3d888dbb8d1fcd28b94993375f652a121ca8823ff833e7d41f2ef024e9e24c8fcf18f
 
   # renovate: datasource=git-refs versioning=git depName=https://github.com/a13xp0p0v/kernel-hardening-checker.git
   kspp_ref: b2acfd4f8fba4e91996224b29c992cf83be30904
@@ -180,11 +180,11 @@ vars:
   xz_sha256: 4ce24038fd4221e0d13bc1a2de7a4db56e90b92b3bf75321f6c14be73f65de4b
   xz_sha512: 6ade85c1bcff651cdb9543d0b9e7d932c50c9a45e362ada3ef5edf173cd6fb18786f24bc73058db37440f3d92d2178a4e24448f725f4f22146c9a63ed15be432
 
-  # NOTE: keep in sync with the libpathrs version required by runc: https://github.com/opencontainers/runc/blob/release-1.5/script/build-libpathrs.sh
+  # NOTE: keep in sync with the libpathrs version required by runc: https://github.com/opencontainers/runc/blob/release-1.6/script/build-libpathrs.sh
   # renovate: datasource=github-releases depName=cyphar/libpathrs
-  libpathrs_version: v0.2.6
-  libpathrs_sha256: 7b1e3a2c3cc0bd9f94187edbb6d1ba9737deb2bf7f724df1ee37653ea405b2b0
-  libpathrs_sha512: e48a3e2ed8c8403c95621f1f98ae7e95cd86f733894c73478742772852eca2aa52ff99af27e43c2997f3c658cf4f5cb4f86c46c6ec7dcb3b3ddfc3a60797dd17
+  libpathrs_version: v0.2.7
+  libpathrs_sha256: a9ea171854601347b9472394ee003313a6b765e304843b37e05ddfef9ae1a595
+  libpathrs_sha512: 31a61c5b9956861c325b99f6410d875149bdec5772f48d235abed11eca3d4d85e8ca893cdbdd23b1f0f402c08d70ecc122cddc7333e5d2a1dacceb8c82ae42d0
 
   # renovate: datasource=github-releases extractVersion=^popt-(?<version>.*)-release$ depName=rpm-software-management/popt
   libpopt_version: 1.19
@@ -269,9 +269,9 @@ vars:
   px_fuse_sha512: e09ae048eed906e1983810e47cdfbf0c7077597f9632160701df78b5fd76afe4b249e42f65d2ed6088e3ebedb0531c1a5275d73b591c8d8f5a17d461dfde2e54
 
   # renovate: datasource=git-tags depName=https://gitlab.gnome.org/GNOME/glib.git
-  glib_version: 2.90.1
-  glib_sha256: 93c941aa17d5eb1d53fe838365f29a8b4e539c222a256d974ec8f30fc413e396
-  glib_sha512: d2d76deaad64e307034b09635c64a60537b0d625d1695b314bc33e9e3c9b20284270d2105333474eb1fbe5afcaa814d4c52ded3a1c2a46b4b2652f7b66a211c3
+  glib_version: 2.91.0
+  glib_sha256: f1bd54b70a58aabd408adf9bb48c5e9e2dfa7894c4c5be26ba508f088a704dcf
+  glib_sha512: 349e949f33bf28ba15e70e895e7902f960c17c096495fc046c4a4623e188a52ef5a5aa13d1c2f35d301624aa46327cb2693280b4d628f0546e83c2d9d1f8393b
 
   # renovate: datasource=git-tags extractVersion=^v(?<version>.*)$ depName=https://github.com/qemu/qemu.git
   qemu_version: 11.1.3
@@ -279,10 +279,10 @@ vars:
   qemu_sha512: 6bcade0af849e6a7f124e2b07d07e8a6e1fd160dcdc7f3c9c968cbdbc8922b2ddfa68493105ac14516f8eea83db6ef4dba07cc6776a61aa023508b31e53b9ef7
 
   # renovate: datasource=github-tags depName=opencontainers/runc
-  runc_version: v1.5.3
-  runc_ref: 46365c62967c76a765a5e347f48f0c7b3b571fe9
-  runc_sha256: b46692550bfd6a6d69e15068d153446dfd401810809eecb767481fba90561b59
-  runc_sha512: d10d1dd8eafb72b16c7fb54f1b60549dd1475c4e3e47f51363eab700281243bc980cc967a20c1d8dec038a94a893f8a1b00eb0c6aec7bbd2052aaa2e5331f403
+  runc_version: v1.6.0
+  runc_ref: 8445dfbfd07c1253fbe1264277655037e62bb1d6
+  runc_sha256: c83a737790643178e9c758df18fa5f92aa5678b210bbc148f3ebd32fbacf8e48
+  runc_sha512: 6aa55c1a24a5ccd73e036ffab220516f1d911e5f879c2ff01f61b358c6b3db7cf23f82cb391007981670ad8ad57a9506e82f929580a6ee1feead37947a5b4209
 
   # renovate: datasource=git-tags extractVersion=^tag-(?<version>.*)$ depName=git://repo.or.cz/socat.git
   socat_version: 1.8.1.3

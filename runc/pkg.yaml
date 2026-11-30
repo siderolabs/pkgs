@@ -32,7 +32,7 @@ steps:
 
         ldflags="-w -s -buildid="
 
-        # runc 1.5's default build tags (seccomp urfave_cli_no_docs libpathrs)
+        # runc 1.6's default build tags (seccomp urfave_cli_no_docs libpathrs)
         # link the Rust libpathrs C library (via `pkg-config: pathrs`) for
         # hardened, race-free path resolution. On x86_64 we build libpathrs as a
         # static library in the `libpathrs` stage (its libpathrs.a/pathrs.h/

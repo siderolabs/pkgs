@@ -33,7 +33,9 @@ steps:
 
         # Download the crate dependencies while network is available; the build
         # step below runs with `network: none` and cargo `--offline`.
-        cargo fetch
+        # -Zbuild-std also fetches the crate dependencies of the Rust standard
+        # library, which is rebuilt from source below.
+        RUSTC_BOOTSTRAP=1 cargo fetch -Zbuild-std=std,panic_abort
   - network: none
     build:
       - |
@@ -46,10 +48,19 @@ steps:
         #   * --features=capi exposes the C API,
         #   * RUSTFLAGS="-C panic=abort" avoids the unwinder (no libgcc_s dep),
         #   * with-crate-type.sh flips [lib] crate-type to staticlib (MSRV<1.64).
+        #
+        # Additionally, this is the equivalent of `make LIBPATHRS_NO_BACKTRACE=1`
+        # (cyphar/libpathrs#432): the Rust standard library is rebuilt from
+        # source (needs rust-src) without the backtrace support (DWARF parser,
+        # decompressor), which is otherwise linked in even with panic=abort.
+        # This makes libpathrs.a ~6x smaller. RUSTC_BOOTSTRAP=1 allows the
+        # unstable -Zbuild-std flags on stable Rust.
+        RUSTC_BOOTSTRAP=1 \
         LIBPATHRS_CAPI_BUILDMODE=staticlib \
           ./hack/with-crate-type.sh --crate-type=staticlib \
           env RUSTFLAGS="-C panic=abort" \
-          cargo build --features=capi --release --offline
+          cargo build --features=capi --release --offline \
+            -Zbuild-std=std,panic_abort -Zbuild-std-features=
     install:
       - |
         # install.sh stages libpathrs.a + pathrs.h + a pathrs.pc with the real
