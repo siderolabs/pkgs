@@ -134,6 +134,7 @@ TARGETS += xz
 TARGETS += zlib
 TARGETS += zstd
 TARGETS += kernel
+TARGETS += aws-neuron-driver-pkg
 TARGETS += drbd-pkg
 TARGETS += ena-pkg
 TARGETS += gasket-driver-pkg
