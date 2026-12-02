@@ -5,7 +5,7 @@ format: v1alpha2
 vars:
   TOOLCHAIN_MUSL_IMAGE: ghcr.io/siderolabs/toolchain-musl:v1.15.0-alpha.0-13-g9c41dd7
   TOOLS_PREFIX: ghcr.io/siderolabs/
-  TOOLS_REV: v1.15.0-alpha.0-20-g8bb1115
+  TOOLS_REV: v1.15.0-alpha.0-21-ge490133
   LLVM_IMAGE: ghcr.io/siderolabs/llvm
   RUSTC_IMAGE: ghcr.io/siderolabs/rustc:v1.15.0-alpha.0-6-g824b57a
 
@@ -46,9 +46,9 @@ vars:
   e2fsprogs_sha512: 923c1ba52cf48557e190ee936be47ff3e43e4798950499e3c663f0f077470caefbb69ee845ebe1f969b3e7c1bb0c22e507188f1daca24649c54c5843c835b2f9
 
   # renovate: datasource=github-releases extractVersion=^ena_linux_(?<version>.*)$ depName=amzn/amzn-drivers
-  ena_version: 2.17.4
-  ena_sha256: 287eaa70522fdfea03a72cfcf5911693f3ab46f1e5cb0028765586fb39bba37e
-  ena_sha512: 6171486481d725d7637baeaca379758dd6300c5dc843260dc259a918accdcb5616333061c313feafb07304f896cce599e99b3b7fda72418f0c4ee675b2edfd60
+  ena_version: 2.18.0
+  ena_sha256: f47f03e2ceb43a9662b24ea03ba054bf9fcdcde97d54a20ec10ce94d2db251a6
+  ena_sha512: 1e7b3f44620e39bc25eb335545be9b937f786480ac4aeebcf88860556db3de67ac01722385a5ca3e91e0632baa8c7e40de470f6d2e872f6ef8abfd2046f3a197
 
   # renovate: datasource=github-releases extractVersion=^v(?<version>.*)$ depName=systemd/systemd
   systemd_version: 262.2
@@ -111,9 +111,9 @@ vars:
   kspp_sha512: 55f35ce46a0d44746780b9e47fef0d6383096ef519686022afdfdaae571a7d8749c02f45a0c6e9f07c36a4e8f51dc05b4e49131354eab8c892fc2690274face4
 
   # renovate: datasource=git-tags extractVersion=^v(?<version>.*)$ depName=git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
-  linux_version: 7.3.6
-  linux_sha256: 8183d475a76a0faffa92d6cd500af421f589dfd0300a0f1060bb875e11d45723
-  linux_sha512: 2fe38d23748aaf916a15e57b1e3ac44191d70a1cd006dc1a1fc2e2ae4827275bc36cecf2a3d45e11cc979da85ab33cbfbc8d1270da3738929fa8032527a410ff
+  linux_version: 7.3.7
+  linux_sha256: c4cbb90c12f90d59e49320b9ab0b5e7b7de0c15dd56ede5bc0c81ba16b30e59d
+  linux_sha512: 059559fee90cab22a85530deb5c336633be7f710691bf242e05082d48820b8e56c9335cf2e0c87dbadf5fd562fd0c0a2aa2f539931129dc4437e53bf56ace0d6
 
   # renovate: datasource=git-tags extractVersion=^libaio-(?<version>.*)$ depName=https://pagure.io/libaio.git
   libaio_version: 0.3.113
@@ -274,9 +274,9 @@ vars:
   glib_sha512: 349e949f33bf28ba15e70e895e7902f960c17c096495fc046c4a4623e188a52ef5a5aa13d1c2f35d301624aa46327cb2693280b4d628f0546e83c2d9d1f8393b
 
   # renovate: datasource=git-tags extractVersion=^v(?<version>.*)$ depName=https://github.com/qemu/qemu.git
-  qemu_version: 11.1.3
-  qemu_sha256: 5a8289c7940dc77d3873c81a6c29ba3afe1446fc9d36e77fa1658cdbecb84b22
-  qemu_sha512: 6bcade0af849e6a7f124e2b07d07e8a6e1fd160dcdc7f3c9c968cbdbc8922b2ddfa68493105ac14516f8eea83db6ef4dba07cc6776a61aa023508b31e53b9ef7
+  qemu_version: 11.1.4
+  qemu_sha256: 2ec793f6eb71425797906837e05f7539df2ba580810d5bcfcbb06f2dc9b07458
+  qemu_sha512: 40102a009a539f9e7836d7aa9d26a2b31bd796531fd684fc9d8a88aee1cfe3f4ed50e43c4e9fa5968465e3762fbc3e7e946120b4471c32a5941fdd224368cc6b
 
   # renovate: datasource=github-tags depName=opencontainers/runc
   runc_version: v1.6.0
@@ -295,9 +295,9 @@ vars:
   json_glib_sha512: f4ba8660b586a4e738803e4dbfdfcd34fa7ceba9189e7bf3f2b50e21f4d4886f99535ceb3453c89b1d1ae8d96bf4168a135b73b7e1a2dbc46b19e9b710ad56a1
 
   # renovate: datasource=github-releases depName=stefanberger/libtpms
-  libtpms_version: v0.10.2
-  libtpms_sha256: edac03680f8a4a1c5c1d609a10e3f41e1a129e38ff5158f0c8deaedc719fb127
-  libtpms_sha512: e30297289a03d4fefb2cdf44654d6f77719a021deb9b721f08d4a23e20706b903ef5e979ba05ad333d052cf35681ba5e143fb883bed0dc37626eca2807d0c01f
+  libtpms_version: v0.10.3
+  libtpms_sha256: 624b1bb12f0c491c1bcad7ea5255997a3b2620a05daae3d6ad0f803891cb4723
+  libtpms_sha512: e7815f50a3912bb833e01a2051e1b8a84ab666401a389cf47c5539751bd28d97ef0405b8780103c176329c9ec08663d4802303e32444802b9af0d708f8a3b540
 
   # renovate: datasource=github-releases depName=stefanberger/swtpm
   swtpm_version: v0.10.2
