@@ -9,6 +9,11 @@ vars:
   LLVM_IMAGE: ghcr.io/siderolabs/llvm
   RUSTC_IMAGE: ghcr.io/siderolabs/rustc:v1.15.0-alpha.0-6-g824b57a
 
+  # renovate: datasource=github-tags depName=aws-neuron/aws-neuron-driver
+  aws_neuron_driver_version: 2.32.6.0
+  aws_neuron_driver_sha256: c192e040701f00976824be808a7a9b2183627537510ca0c72a6e536f829a2f98
+  aws_neuron_driver_sha512: 2dbcfae7c7ab66045d9529166f0f98bee856a1ad918d1aa0c603ae6948de7bae61ffc64849f63e9362d976ab2ebda883b8ce50dc32ccb948e8b531a3028a888c
+
   # renovate: datasource=github-releases depName=containernetworking/plugins
   cni_version: v1.10.0
   cni_sha256: 15a36f0a88e90704126d2d523a9704c4cab2439a4a19c9ac23961b31c2a311c6
