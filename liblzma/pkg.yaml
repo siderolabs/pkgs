@@ -36,6 +36,14 @@ steps:
     test:
       - |
         fhs-validator /rootfs
+    sbom:
+      outputPath: /rootfs/usr/share/spdx/liblzma.spdx.json
+      name: liblzma
+      version: "{{ .xz_version }}"
+      cpes:
+        - cpe:2.3:a:tukaani:xz:{{ .xz_version }}:*:*:*:*:*:*:*
+      licenses:
+        - 0BSD
 finalize:
   - from: /rootfs
     to: /

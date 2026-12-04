@@ -70,6 +70,14 @@ steps:
     test:
       - |
         fhs-validator /rootfs
+    sbom:
+      outputPath: /rootfs/usr/share/spdx/grub.spdx.json
+      name: grub
+      version: "{{ .grub_version }}"
+      cpes:
+        - cpe:2.3:a:gnu:grub2:{{ .grub_version }}:*:*:*:*:*:*:*
+      licenses:
+        - GPL-3.0-or-later
 finalize:
   - from: /rootfs
     to: /

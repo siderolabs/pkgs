@@ -26,6 +26,12 @@ steps:
     test:
       - |
         fhs-validator /rootfs
+    sbom:
+      outputPath: /rootfs/usr/share/spdx/libisofs.spdx.json
+      name: libisofs
+      version: "{{ .libisofs_version }}"
+      licenses:
+        - GPL-2.0-or-later
 finalize:
   - from: /rootfs
     to: /

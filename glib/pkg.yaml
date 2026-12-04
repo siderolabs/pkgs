@@ -41,6 +41,15 @@ steps:
     test:
       - |
         fhs-validator /rootfs
+    sbom:
+      outputPath: /rootfs/usr/share/spdx/glib.spdx.json
+      name: glib
+      version: "{{ .glib_version }}"
+      cpes:
+        - cpe:2.3:a:gnome:glib:{{ .glib_version }}:*:*:*:*:*:*:*
+      licenses:
+        - LGPL-2.1-or-later
+        - GPL-2.0-or-later
 finalize:
   - from: /rootfs
     to: /

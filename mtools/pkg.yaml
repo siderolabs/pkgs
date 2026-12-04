@@ -27,6 +27,12 @@ steps:
     test:
       - |
         fhs-validator /rootfs
+    sbom:
+      outputPath: /rootfs/usr/share/spdx/mtools.spdx.json
+      name: mtools
+      version: "{{ .mtools_version }}"
+      licenses:
+        - GPL-3.0-or-later
 finalize:
   - from: /rootfs
     to: /

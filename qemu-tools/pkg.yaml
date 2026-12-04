@@ -39,6 +39,14 @@ steps:
     test:
       - |
         fhs-validator /rootfs
+    sbom:
+      outputPath: /rootfs/usr/share/spdx/qemu.spdx.json
+      name: qemu
+      version: "{{ .qemu_version }}"
+      cpes:
+        - cpe:2.3:a:qemu:qemu:{{ .qemu_version }}:*:*:*:*:*:*:*
+      licenses:
+        - GPL-2.0-only
 finalize:
   - from: /rootfs
     to: /

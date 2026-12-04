@@ -21,6 +21,12 @@ steps:
     test:
       - |
         fhs-validator /rootfs
+    sbom:
+      outputPath: /rootfs/usr/share/spdx/open-vmdk.spdx.json
+      name: open-vmdk
+      version: '{{ .open_vmdk_version | trimPrefix "v" }}'
+      licenses:
+        - Apache-2.0
 finalize:
   - from: /rootfs
     to: /
