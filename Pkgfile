@@ -15,8 +15,8 @@ vars:
   cni_sha512: 4bb740af43b40a233b030212f5a04a61ffa5a649c55d76b4e25ab063e10b4ca888e4c5938ea39dc13cf3cf474fe0a49074e1372aa8b962ce5207e8629eff6bde
 
   # renovate: datasource=github-tags depName=containerd/containerd
-  containerd_version: v2.3.8
-  containerd_ref: 016b29729935b9c36a2c20a88ec3a648f8550e2f
+  containerd_version: v2.4.3
+  containerd_ref: 4c315d1b6e22360ebab31214e9e4302f503988df
   containerd_sha256: e57da2563c8cc40134cf0123c1acfa50eac33f564159baef1e0e3603f9280191
   containerd_sha512: 5303fffe7bb381c82459eb713a6ebd0563c91cabf7a65857c534ab86909ea707eea29dcf172ca319e2c2d041212f5ad70273e1024fc4f55949c4eb6505f8a6cc
 
@@ -101,7 +101,7 @@ vars:
   iptables_sha512: 3aefd76ca60d00f46ba4d6f39cbcfdc60517d03b6714da25dcd67542f6f4eea8d82c4855bdd9124efe18b769f41951772b8340a6eda75b85f8dd52b2289b145b
 
   # renovate: datasource=git-refs versioning=git depName=https://github.com/ipxe/ipxe.git
-  ipxe_ref: 21f9cda4d5fdaa3ccb211bdc1e19ecad391fd6af
+  ipxe_ref: 10bcc499aca2897e233070157efdf1894b9d5a4d
   ipxe_sha256: e5f1432860090aabc78ca5b963c3978d6ed2e12be121715d51efd5d2012b5583
   ipxe_sha512: af4538b0d5d3382dc9478edb960d3f05defc31f231f37a9a9fae8c5bcea3d888dbb8d1fcd28b94993375f652a121ca8823ff833e7d41f2ef024e9e24c8fcf18f
 
@@ -176,7 +176,7 @@ vars:
   nftables_sha512: 4dc900ad6e74c4ce532df974287bd3d5382ccabcee9e61b7639071abae70c215a8dea04d1f5af6f0f431e5717bd98db12dc858b00b51f284a17b488ef648b73d
 
   # renovate: datasource=github-releases extractVersion=^v(?<version>.*)$ depName=tukaani-project/xz
-  xz_version: 5.8.4
+  xz_version: 5.8.5
   xz_sha256: 4ce24038fd4221e0d13bc1a2de7a4db56e90b92b3bf75321f6c14be73f65de4b
   xz_sha512: 6ade85c1bcff651cdb9543d0b9e7d932c50c9a45e362ada3ef5edf173cd6fb18786f24bc73058db37440f3d92d2178a4e24448f725f4f22146c9a63ed15be432
 
@@ -331,7 +331,7 @@ vars:
 
   # NOTE: v4 requires autoconf-archive
   # renovate: datasource=git-tags depName=https://gitlab.com/apparmor/apparmor.git
-  apparmor_version: v3.1.7
+  apparmor_version: v5.0.2
   apparmor_sha256: 64494bd99fa6547a9cbdb4fc6bc732451a02dd19e6eb70eab977b239632151eb
   apparmor_sha512: cfd6b0afb98d4559c16a6a2e23ca16ee9d86325fc6059313df5d3e8feba3d398f96a5754d3880dd2cafb2e7b1a06bd789d62cd36aaf993e46290f6311bb49dac
 
