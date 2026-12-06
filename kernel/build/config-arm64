@@ -1,6 +1,6 @@
 #
 # Automatically generated file; DO NOT EDIT.
-# Linux/arm64 7.3.7 Kernel Configuration
+# Linux/arm64 7.3.8 Kernel Configuration
 #
 CONFIG_CC_VERSION_TEXT="clang version 23.1.7"
 CONFIG_GCC_VERSION=0
@@ -9458,7 +9458,6 @@ CONFIG_RESET_TEGRA_BPMP=y
 CONFIG_GENERIC_PHY=y
 CONFIG_GENERIC_PHY_MIPI_DPHY=y
 # CONFIG_PHY_CAN_TRANSCEIVER is not set
-# CONFIG_PHY_GOOGLE_USB is not set
 # CONFIG_PHY_NXP_PTN3222 is not set
 # CONFIG_PHY_NXP_TJA1145 is not set
 # CONFIG_PHY_SNPS_EUSB2 is not set

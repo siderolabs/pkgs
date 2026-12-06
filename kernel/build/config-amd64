@@ -1,6 +1,6 @@
 #
 # Automatically generated file; DO NOT EDIT.
-# Linux/x86 7.3.7 Kernel Configuration
+# Linux/x86 7.3.8 Kernel Configuration
 #
 CONFIG_CC_VERSION_TEXT="clang version 23.1.7"
 CONFIG_GCC_VERSION=0
@@ -2219,6 +2219,7 @@ CONFIG_UEFI_CPER_X86=y
 # Qualcomm firmware drivers
 #
 # CONFIG_QCOM_PAS is not set
+# CONFIG_QCOM_PAS_TEE is not set
 # CONFIG_QCOM_SCM is not set
 # end of Qualcomm firmware drivers
 
@@ -3394,6 +3395,7 @@ CONFIG_INPUT_UINPUT=m
 # CONFIG_INPUT_CMA3000 is not set
 CONFIG_INPUT_XEN_KBDDEV_FRONTEND=m
 # CONFIG_INPUT_IDEAPAD_SLIDEBAR is not set
+# CONFIG_INPUT_AMD_SFH_TABLETMODE is not set
 # CONFIG_INPUT_DRV260X_HAPTICS is not set
 # CONFIG_INPUT_DRV2665_HAPTICS is not set
 # CONFIG_INPUT_DRV2667_HAPTICS is not set
@@ -5657,7 +5659,7 @@ CONFIG_I2C_HID=m
 #
 # AMD SFH HID Support
 #
-# CONFIG_AMD_SFH_HID is not set
+CONFIG_AMD_SFH_HID=m
 # end of AMD SFH HID Support
 
 #
@@ -6360,6 +6362,9 @@ CONFIG_WMI_BMOF=m
 # CONFIG_AMD_HSMP_PLAT is not set
 # end of AMD HSMP Driver
 
+CONFIG_AMD_PMF=m
+# CONFIG_AMD_PMF_DEBUG is not set
+# CONFIG_AMD_PMF_UTIL_SUPPORT is not set
 # CONFIG_AMD_PMC is not set
 # CONFIG_AMD_HFI is not set
 # CONFIG_AMD_3D_VCACHE is not set
@@ -6721,7 +6726,10 @@ CONFIG_NVMEM_SYSFS=y
 # end of HW tracing support
 
 # CONFIG_FPGA is not set
-# CONFIG_TEE is not set
+CONFIG_TEE=m
+CONFIG_TEE_DMABUF_HEAPS=y
+CONFIG_OPTEE_STATIC_PROTMEM_POOL=y
+CONFIG_AMDTEE=m
 # CONFIG_MUX_CORE is not set
 CONFIG_PM_OPP=y
 # CONFIG_SIOX is not set
