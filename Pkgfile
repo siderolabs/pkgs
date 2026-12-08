@@ -3,9 +3,9 @@
 format: v1alpha2
 
 vars:
-  TOOLCHAIN_MUSL_IMAGE: ghcr.io/siderolabs/toolchain-musl:v1.14.0-8-g411a2de
+  TOOLCHAIN_MUSL_IMAGE: ghcr.io/siderolabs/toolchain-musl:v1.14.0-9-g74055fa
   TOOLS_PREFIX: ghcr.io/siderolabs/
-  TOOLS_REV: v1.14.0-12-g5959f76
+  TOOLS_REV: v1.14.0-13-g8e313ce
   LLVM_IMAGE: ghcr.io/siderolabs/llvm
   RUSTC_IMAGE: ghcr.io/siderolabs/rustc:v1.14.0
 
@@ -15,10 +15,10 @@ vars:
   cni_sha512: 5811fb14786f1f9d9e40741ce337449ce329e14e04213bc660102eb470150f24026e59caec480572e37d0e3e6e6518737f3cc7ac462c47034d0737283ec532f9
 
   # renovate: datasource=github-tags depName=containerd/containerd
-  containerd_version: v2.3.7
-  containerd_ref: 6f589cf13dc01a5b493911355427e05b2ff005d7
-  containerd_sha256: 5d973b7d239de0e4cb72f6d4bad348a1540a80f394beb03f84a868714b06706c
-  containerd_sha512: e8bc6bfab5a016d460e63c58d19a1c33b0b2f1f04af3ae959d07d7e239d9cfd5e8f33056823efd6cd22d6db49453d1d5bc7743e6d30c4eaf373c6bf1fbf1a89a
+  containerd_version: v2.3.8
+  containerd_ref: 016b29729935b9c36a2c20a88ec3a648f8550e2f
+  containerd_sha256: e57da2563c8cc40134cf0123c1acfa50eac33f564159baef1e0e3603f9280191
+  containerd_sha512: 5303fffe7bb381c82459eb713a6ebd0563c91cabf7a65857c534ab86909ea707eea29dcf172ca319e2c2d041212f5ad70273e1024fc4f55949c4eb6505f8a6cc
 
   # renovate: datasource=github-tags depName=kdave/btrfs-progs
   btrfsprogs_version: 6.19.1
@@ -26,9 +26,9 @@ vars:
   btrfsprogs_sha512: ece500bf512a7970bd6a611c4f74aa3f7285eb55b86987fb8a21bc82cb7d0b1e6b683d02efc34ec8c4ff7f6d620b5ec12ef277af0d6d831586f9f70087355ca9
 
   # renovate: datasource=git-tags extractVersion=^v(?<version>.*)$ depName=git://git.kernel.org/pub/scm/utils/cryptsetup/cryptsetup.git
-  cryptsetup_version: 2.8.7
-  cryptsetup_sha256: a06d2418182e6c86695e75b9df48bc74a56ff24ec7dcbe8ab93c753e2d47b20d
-  cryptsetup_sha512: dad83bca2b53c38b0ddd8e5a1b1def7fa28ab2d00313ae69c8c229dcb73fcbb810592a05d9121c794b903a4bb140064ed33d73b5c2ff61ce4db2346174a195d5
+  cryptsetup_version: 2.8.9
+  cryptsetup_sha256: c9b565f853e85e5915275cf33662160d599bd946592b551dab5100d0d5866bcf
+  cryptsetup_sha512: ed4646906699e3e228b2dba000b0637f57710f30cd3dfb5d2aac35fa81b2ea8cae424dacb2e9c1f136a76d7d65e6a13c59ce392426c60893396ead00a6a60fb5
 
   # renovate: datasource=github-releases extractVersion=^v(?<version>.*)$ depName=dosfstools/dosfstools
   dosfstools_version: 4.2
@@ -104,9 +104,9 @@ vars:
   kspp_sha512: 2b40c41ed0347a339053aef61c838b5131dd583fb0d1ac8f3361040361ba868724ad16dfdc13023ff2b0f51f32c0aba605316d5d76f9fc6c1d50d90b4ceedead
 
   # renovate: datasource=git-tags extractVersion=^v(?<version>.*)$ depName=git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
-  linux_version: 6.18.66
-  linux_sha256: ec20b4abccab56c0656ae93aa869d650b3436edb6a88cf557b66fb44911811a9
-  linux_sha512: 5892942f78f06a2080640e0adbcc9449d38a742af436bb10ef94ed9e058dbfb8165f92cfe0fb47d78a35100391a3d7e7c282e154d245a9c3f3e08b88b31fe615
+  linux_version: 6.18.67
+  linux_sha256: 5101aecb9198c8153f6915b5f5186333b8e5f01b7f19ae465f39c14dc3a0a54c
+  linux_sha512: 5771477f76df3be6476d9fe9866f79084876cc902d6bf0f7c53934234f3aec2782571687ec68ce94e33cc1b971b77d9b4550a20c66ab213728266b6f0700a06c
 
   # renovate: datasource=git-tags extractVersion=^libaio-(?<version>.*)$ depName=https://pagure.io/libaio.git
   libaio_version: 0.3.113
@@ -169,9 +169,9 @@ vars:
   nftables_sha512: 8d0a833d0ae2b6ac82e0da8bb74ffb69679e49a938b86a75d4ee3d81343400a95fe064cf95d60d22df30370779e524b31497a9c89a516d9bff645f3f83bb6bb1
 
   # renovate: datasource=github-releases extractVersion=^v(?<version>.*)$ depName=tukaani-project/xz
-  xz_version: 5.8.3
-  xz_sha256: fff1ffcf2b0da84d308a14de513a1aa23d4e9aa3464d17e64b9714bfdd0bbfb6
-  xz_sha512: c288f436b211031ca122e9169d85403d4ab8b0500a6542b2d9ba101587e04a4358ab5509f5d15cc7899f1ab3e0118567866ca0508f880007b4af802dedd7068d
+  xz_version: 5.8.5
+  xz_sha256: 753b33d20371fc0765e202763ef7771000b255fcb0b73951cf8c2baa86be47d2
+  xz_sha512: 4fb7d2b086786e2d42faddc5afd48e644306a9352efed282e8c40a963e18090fdb0951f6ac0a300241001113cdae231fe1565ed8e00132b1f16afbf5d70bd598
 
   # NOTE: keep in sync with the libpathrs version required by runc: https://github.com/opencontainers/runc/blob/release-1.5/script/build-libpathrs.sh
   # renovate: datasource=github-releases depName=cyphar/libpathrs
@@ -265,10 +265,10 @@ vars:
   qemu_sha512: 6bcade0af849e6a7f124e2b07d07e8a6e1fd160dcdc7f3c9c968cbdbc8922b2ddfa68493105ac14516f8eea83db6ef4dba07cc6776a61aa023508b31e53b9ef7
 
   # renovate: datasource=github-tags depName=opencontainers/runc
-  runc_version: v1.5.2
-  runc_ref: 29dd3dc2b13b4123162e5fe132504bb4b15569f1
-  runc_sha256: 46eba094e45fc37d96a1b1dc150971fe8d076d6e23bae09dd35443141bed31a1
-  runc_sha512: b7323cd1b2bdc0d12f172c4ce2957d31845a4c97390e0ec0d3333bb766ef117f25c47cd4546ab22b0287a8e6da816100638636379bdd044634599a6918a9cb77
+  runc_version: v1.5.3
+  runc_ref: 46365c62967c76a765a5e347f48f0c7b3b571fe9
+  runc_sha256: b46692550bfd6a6d69e15068d153446dfd401810809eecb767481fba90561b59
+  runc_sha512: d10d1dd8eafb72b16c7fb54f1b60549dd1475c4e3e47f51363eab700281243bc980cc967a20c1d8dec038a94a893f8a1b00eb0c6aec7bbd2052aaa2e5331f403
 
   # renovate: datasource=git-tags extractVersion=^tag-(?<version>.*)$ depName=git://repo.or.cz/socat.git
   socat_version: 1.8.1.3
