@@ -154,7 +154,6 @@ steps:
         OOT=/oot-src/nvidia-oot
         MOD=/rootfs/usr/lib/modules/$(cat /src/include/config/kernel.release)
         mkdir -p $MOD
-        cp /src/modules.order /src/modules.builtin /src/modules.builtin.modinfo $MOD/
 
         # Modules are stripped after signing, see
         # https://www.kernel.org/doc/html/v4.15/admin-guide/module-signing.html#signed-modules-and-stripping
