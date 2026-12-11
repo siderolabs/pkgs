@@ -20,8 +20,8 @@ vars:
   cni_sha512: 4bb740af43b40a233b030212f5a04a61ffa5a649c55d76b4e25ab063e10b4ca888e4c5938ea39dc13cf3cf474fe0a49074e1372aa8b962ce5207e8629eff6bde
 
   # renovate: datasource=github-tags depName=containerd/containerd
-  containerd_version: v2.3.8
-  containerd_ref: 016b29729935b9c36a2c20a88ec3a648f8550e2f
+  containerd_version: v2.4.3
+  containerd_ref: 4c315d1b6e22360ebab31214e9e4302f503988df
   containerd_sha256: e57da2563c8cc40134cf0123c1acfa50eac33f564159baef1e0e3603f9280191
   containerd_sha512: 5303fffe7bb381c82459eb713a6ebd0563c91cabf7a65857c534ab86909ea707eea29dcf172ca319e2c2d041212f5ad70273e1024fc4f55949c4eb6505f8a6cc
 
@@ -106,7 +106,7 @@ vars:
   iptables_sha512: 3aefd76ca60d00f46ba4d6f39cbcfdc60517d03b6714da25dcd67542f6f4eea8d82c4855bdd9124efe18b769f41951772b8340a6eda75b85f8dd52b2289b145b
 
   # renovate: datasource=git-refs versioning=git depName=https://github.com/ipxe/ipxe.git
-  ipxe_ref: 21f9cda4d5fdaa3ccb211bdc1e19ecad391fd6af
+  ipxe_ref: 2a565762995e8c9267d9b883d257d79454b1adfa
   ipxe_sha256: e5f1432860090aabc78ca5b963c3978d6ed2e12be121715d51efd5d2012b5583
   ipxe_sha512: af4538b0d5d3382dc9478edb960d3f05defc31f231f37a9a9fae8c5bcea3d888dbb8d1fcd28b94993375f652a121ca8823ff833e7d41f2ef024e9e24c8fcf18f
 
@@ -315,7 +315,7 @@ vars:
   tc_redirect_tap_sha512: 017d01fef1d6cddc2b53d6516acf7c8b61c7864c6c3708e7adaf73c5413f43b1495679249379e7a46de639a24e66643daf659565d0135a61b36246df4edc7936
 
   # renovate: datasource=github-releases extractVersion=^ttkmd-(?<version>.*)$ depName=tenstorrent/tt-kmd
-  tenstorrent_version: 2.12.0
+  tenstorrent_version: 2.13.0
   tenstorrent_sha256: d47d82bc2b1e5183d9c70e46cc534c81f229c6672a161cfe4a582ec4e1ea1340
   tenstorrent_sha512: 88353188ce2f8f24bb62e042d4e69e6236de84b14811ee7519a195289c713b586c17c820bd97dbd70d0101ae577940f37962f59fcb8f5c4bd98a10e394629712
 
@@ -336,7 +336,7 @@ vars:
 
   # NOTE: v4 requires autoconf-archive
   # renovate: datasource=git-tags depName=https://gitlab.com/apparmor/apparmor.git
-  apparmor_version: v3.1.7
+  apparmor_version: v5.0.2
   apparmor_sha256: 64494bd99fa6547a9cbdb4fc6bc732451a02dd19e6eb70eab977b239632151eb
   apparmor_sha512: cfd6b0afb98d4559c16a6a2e23ca16ee9d86325fc6059313df5d3e8feba3d398f96a5754d3880dd2cafb2e7b1a06bd789d62cd36aaf993e46290f6311bb49dac
 
