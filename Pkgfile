@@ -20,9 +20,9 @@ vars:
   containerd_sha512: ef7875e1c1108e99177f09b0919ce4d8506d6097cba924f8f038e925e914561249825949c9d3ba846d39b1a04cef7dc3b44e618d94e842cddec12b9fded88b1a
 
   # renovate: datasource=git-tags extractVersion=^v(?<version>.*)$ depName=git://git.kernel.org/pub/scm/utils/cryptsetup/cryptsetup.git
-  cryptsetup_version: 2.8.6
-  cryptsetup_sha256: 4f0fffbffc4edeab6994db6062e47c841c8c1679fc9010bf4d03c707514dacd4
-  cryptsetup_sha512: 513298954c87938ead3898a1fd89b2e58154437ac7537ead2fb913c5337ad02b8750f97293439b7ddc6cc74c169c7c7ee5eaeca57a36289a324a951b200d6dc3
+  cryptsetup_version: 2.8.9
+  cryptsetup_sha256: c9b565f853e85e5915275cf33662160d599bd946592b551dab5100d0d5866bcf
+  cryptsetup_sha512: ed4646906699e3e228b2dba000b0637f57710f30cd3dfb5d2aac35fa81b2ea8cae424dacb2e9c1f136a76d7d65e6a13c59ce392426c60893396ead00a6a60fb5
 
   # renovate: datasource=github-releases extractVersion=^v(?<version>.*)$ depName=dosfstools/dosfstools
   dosfstools_version: 4.2
@@ -98,9 +98,9 @@ vars:
   kspp_sha512: 82dae1debbe94a3f82766a8cdbfe59ff8698d433175803458499b76c50b47b89e9280b677a9f16b2a44711badd6f4001aba951a41722a74dd51c03a18b8b9219
 
   # renovate: datasource=git-tags extractVersion=^v(?<version>.*)$ depName=git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
-  linux_version: 6.18.66
-  linux_sha256: ec20b4abccab56c0656ae93aa869d650b3436edb6a88cf557b66fb44911811a9
-  linux_sha512: 5892942f78f06a2080640e0adbcc9449d38a742af436bb10ef94ed9e058dbfb8165f92cfe0fb47d78a35100391a3d7e7c282e154d245a9c3f3e08b88b31fe615
+  linux_version: 6.18.68
+  linux_sha256: 9d7f704852de64d324b3583de3c639762895dfb4a00ef788a7109ac6591e340b
+  linux_sha512: 8eccb06b83c83946289ee274fd0a06127847bc1c25832c14727ca2b1dbf635c3d86ff4944f16c9538426a700c5d15517d60807810616a6deaf154f5495b70628
 
   # renovate: datasource=git-tags extractVersion=^libaio-(?<version>.*)$ depName=https://pagure.io/libaio.git
   libaio_version: 0.3.113
@@ -163,9 +163,9 @@ vars:
   nftables_sha512: 01fbbea43fd01250b0176a200dfdb6b84d3d51156cc2350acb25a5e66960e1908c3d17a0363baddb32897ea8bea0569b67500a94f708c8587b0e29402f51cbb6
 
   # renovate: datasource=github-releases extractVersion=^v(?<version>.*)$ depName=tukaani-project/xz
-  xz_version: 5.8.3
-  xz_sha256: fff1ffcf2b0da84d308a14de513a1aa23d4e9aa3464d17e64b9714bfdd0bbfb6
-  xz_sha512: c288f436b211031ca122e9169d85403d4ab8b0500a6542b2d9ba101587e04a4358ab5509f5d15cc7899f1ab3e0118567866ca0508f880007b4af802dedd7068d
+  xz_version: 5.8.5
+  xz_sha256: 753b33d20371fc0765e202763ef7771000b255fcb0b73951cf8c2baa86be47d2
+  xz_sha512: 4fb7d2b086786e2d42faddc5afd48e644306a9352efed282e8c40a963e18090fdb0951f6ac0a300241001113cdae231fe1565ed8e00132b1f16afbf5d70bd598
 
   # renovate: datasource=github-releases extractVersion=^popt-(?<version>.*)-release$ depName=rpm-software-management/popt
   libpopt_version: 1.19
@@ -243,10 +243,10 @@ vars:
   qemu_sha512: c5409530505c2d1e69a80f1750e377261cea8fee42516a0a89d0343b19d55f9d33579cef181d7cc04d51519e50a55dff1b89175e7685bb803468c8ce03929591
 
   # renovate: datasource=github-tags depName=opencontainers/runc
-  runc_version: v1.4.3
-  runc_ref: bb14dabeb7185bb72c8c86735d090dcb20f36587
-  runc_sha256: 13b8b214419e26466a2e0802a098f0759ef2b942880ec242786338b3b7534445
-  runc_sha512: 0ae5ec39ca626b11bf221412b485e1b43a3f2c2fb07015893198afab176f4e4673c60e1553b60ab37bc4d2ecebabd99a95c58e4b07bef9fa90a63c0e6e09c7ff
+  runc_version: v1.4.4
+  runc_ref: 6d1032fdfb7d3432125806826b50b37ac42b6b23
+  runc_sha256: d2a81455be48938b80ba512a9b472826de111aa8a63d50329ff5596ea97dd0a7
+  runc_sha512: 1a4f5df946dffbbe9ac37dec9cb20e7121b9234f291bed8a29da4ca6e76ea2609eb9556ce1dcd0b003218da85328454271344d838e0795625b59ce3674078422
 
   # renovate: datasource=git-tags extractVersion=^tag-(?<version>.*)$ depName=git://repo.or.cz/socat.git
   socat_version: 1.8.1.1
