@@ -7,7 +7,7 @@ vars:
   TOOLS_PREFIX: ghcr.io/siderolabs/
   TOOLS_REV: v1.15.0
   LLVM_IMAGE: ghcr.io/siderolabs/llvm
-  RUSTC_IMAGE: ghcr.io/siderolabs/rustc:v1.15.0
+  RUSTC_IMAGE: ghcr.io/siderolabs/rustc:v1.16.0-alpha.0
 
   # renovate: datasource=github-tags depName=aws-neuron/aws-neuron-driver
   aws_neuron_driver_version: 2.32.6.0
