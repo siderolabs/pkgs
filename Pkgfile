@@ -284,10 +284,10 @@ vars:
   qemu_sha512: 40102a009a539f9e7836d7aa9d26a2b31bd796531fd684fc9d8a88aee1cfe3f4ed50e43c4e9fa5968465e3762fbc3e7e946120b4471c32a5941fdd224368cc6b
 
   # renovate: datasource=github-tags depName=opencontainers/runc
-  runc_version: v1.6.0
-  runc_ref: 8445dfbfd07c1253fbe1264277655037e62bb1d6
-  runc_sha256: c83a737790643178e9c758df18fa5f92aa5678b210bbc148f3ebd32fbacf8e48
-  runc_sha512: 6aa55c1a24a5ccd73e036ffab220516f1d911e5f879c2ff01f61b358c6b3db7cf23f82cb391007981670ad8ad57a9506e82f929580a6ee1feead37947a5b4209
+  runc_version: v1.6.1
+  runc_ref: 37b7bd4ed6b544b5fe01ef2787252aff23531f21
+  runc_sha256: 4b42cc153f4b092ef0b0b316d586e1c6c4f3549943edbf1676280044a9b6c75c
+  runc_sha512: 0e3b56abff8acf782eab9dc0c3276ca69994273f0935bc364f78b326b2fcd4c9cc405dde3cdbfa55e5bf101853b7a50d311886c163c9753bbd1e2571d45c2008
 
   # renovate: datasource=git-tags extractVersion=^tag-(?<version>.*)$ depName=git://repo.or.cz/socat.git
   socat_version: 1.8.1.3
