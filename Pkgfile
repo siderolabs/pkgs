@@ -7,7 +7,12 @@ vars:
   TOOLS_PREFIX: ghcr.io/siderolabs/
   TOOLS_REV: v1.15.0
   LLVM_IMAGE: ghcr.io/siderolabs/llvm
-  RUSTC_IMAGE: ghcr.io/siderolabs/rustc:v1.15.0
+  RUSTC_IMAGE: ghcr.io/siderolabs/rustc:v1.15.0-1-gb298687
+
+  # renovate: datasource=github-tags depName=aws-neuron/aws-neuron-driver
+  aws_neuron_driver_version: 2.32.6.0
+  aws_neuron_driver_sha256: c192e040701f00976824be808a7a9b2183627537510ca0c72a6e536f829a2f98
+  aws_neuron_driver_sha512: 2dbcfae7c7ab66045d9529166f0f98bee856a1ad918d1aa0c603ae6948de7bae61ffc64849f63e9362d976ab2ebda883b8ce50dc32ccb948e8b531a3028a888c
 
   # renovate: datasource=github-releases depName=containernetworking/plugins
   cni_version: v1.10.0
@@ -111,9 +116,9 @@ vars:
   kspp_sha512: 55f35ce46a0d44746780b9e47fef0d6383096ef519686022afdfdaae571a7d8749c02f45a0c6e9f07c36a4e8f51dc05b4e49131354eab8c892fc2690274face4
 
   # renovate: datasource=git-tags extractVersion=^v(?<version>.*)$ depName=git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
-  linux_version: 7.3.8
-  linux_sha256: 92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec
-  linux_sha512: 0cd5712702e22cd123864b41c585f70f20ad02c3439b0a35fb29097b8b54e9426f8431ce254ffefcf6a67f0a82c4916267dac587fca595d0c5675017cd271f4d
+  linux_version: 7.3.9
+  linux_sha256: 0b4e36affa68dcfe85fee4575e1760060fbf5d47b1794d63f9509c1a5dcc34ae
+  linux_sha512: 69b2e991c5343886a690e254f6621514cac09b8d9be33941105cf9d094c21eec184529937c0cbaac2ab36008694d915daa99a30ba91a1d15b9112e7e20b7118d
 
   # renovate: datasource=git-tags extractVersion=^libaio-(?<version>.*)$ depName=https://pagure.io/libaio.git
   libaio_version: 0.3.113
@@ -279,10 +284,10 @@ vars:
   qemu_sha512: 40102a009a539f9e7836d7aa9d26a2b31bd796531fd684fc9d8a88aee1cfe3f4ed50e43c4e9fa5968465e3762fbc3e7e946120b4471c32a5941fdd224368cc6b
 
   # renovate: datasource=github-tags depName=opencontainers/runc
-  runc_version: v1.6.0
-  runc_ref: 8445dfbfd07c1253fbe1264277655037e62bb1d6
-  runc_sha256: c83a737790643178e9c758df18fa5f92aa5678b210bbc148f3ebd32fbacf8e48
-  runc_sha512: 6aa55c1a24a5ccd73e036ffab220516f1d911e5f879c2ff01f61b358c6b3db7cf23f82cb391007981670ad8ad57a9506e82f929580a6ee1feead37947a5b4209
+  runc_version: v1.6.1
+  runc_ref: 37b7bd4ed6b544b5fe01ef2787252aff23531f21
+  runc_sha256: 4b42cc153f4b092ef0b0b316d586e1c6c4f3549943edbf1676280044a9b6c75c
+  runc_sha512: 0e3b56abff8acf782eab9dc0c3276ca69994273f0935bc364f78b326b2fcd4c9cc405dde3cdbfa55e5bf101853b7a50d311886c163c9753bbd1e2571d45c2008
 
   # renovate: datasource=git-tags extractVersion=^tag-(?<version>.*)$ depName=git://repo.or.cz/socat.git
   socat_version: 1.8.1.3

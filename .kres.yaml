@@ -83,6 +83,7 @@ spec:
     # - kernel & dependent packages (out of tree kernel modules)
     #   kernel first, then packages in alphabetical order
     - kernel
+    - aws-neuron-driver-pkg
     - drbd-pkg
     - ena-pkg
     - gasket-driver-pkg
@@ -217,6 +218,7 @@ spec:
     - matchPackageNames:
         - git://repo.or.cz/socat.git
         - json-c/json-c
+        - aws-neuron/aws-neuron-driver
       versioning: 'regex:^(?<major>\d+)\.(?<minor>\d+)\.?(?<patch>\d+)?\.?(?<build>\d+)?$'
     - matchPackageNames:
         - openzfs/zfs
