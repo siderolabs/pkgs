@@ -1,4 +1,4 @@
-# syntax = ghcr.io/siderolabs/bldr:v0.6.5
+# syntax = ghcr.io/siderolabs/bldr:v0.6.6
 
 format: v1alpha2
 
@@ -10,7 +10,7 @@ vars:
   RUSTC_IMAGE: ghcr.io/siderolabs/rustc:v1.16.0-alpha.0
 
   # renovate: datasource=github-tags depName=aws-neuron/aws-neuron-driver
-  aws_neuron_driver_version: 2.32.6.0
+  aws_neuron_driver_version: 2.32.27.0
   aws_neuron_driver_sha256: c192e040701f00976824be808a7a9b2183627537510ca0c72a6e536f829a2f98
   aws_neuron_driver_sha512: 2dbcfae7c7ab66045d9529166f0f98bee856a1ad918d1aa0c603ae6948de7bae61ffc64849f63e9362d976ab2ebda883b8ce50dc32ccb948e8b531a3028a888c
 
@@ -20,8 +20,8 @@ vars:
   cni_sha512: 4bb740af43b40a233b030212f5a04a61ffa5a649c55d76b4e25ab063e10b4ca888e4c5938ea39dc13cf3cf474fe0a49074e1372aa8b962ce5207e8629eff6bde
 
   # renovate: datasource=github-tags depName=containerd/containerd
-  containerd_version: v2.3.8
-  containerd_ref: 016b29729935b9c36a2c20a88ec3a648f8550e2f
+  containerd_version: v2.4.3
+  containerd_ref: 4c315d1b6e22360ebab31214e9e4302f503988df
   containerd_sha256: e57da2563c8cc40134cf0123c1acfa50eac33f564159baef1e0e3603f9280191
   containerd_sha512: 5303fffe7bb381c82459eb713a6ebd0563c91cabf7a65857c534ab86909ea707eea29dcf172ca319e2c2d041212f5ad70273e1024fc4f55949c4eb6505f8a6cc
 
@@ -51,12 +51,12 @@ vars:
   e2fsprogs_sha512: 923c1ba52cf48557e190ee936be47ff3e43e4798950499e3c663f0f077470caefbb69ee845ebe1f969b3e7c1bb0c22e507188f1daca24649c54c5843c835b2f9
 
   # renovate: datasource=github-releases extractVersion=^ena_linux_(?<version>.*)$ depName=amzn/amzn-drivers
-  ena_version: 2.18.0
+  ena_version: 2.19.0
   ena_sha256: f47f03e2ceb43a9662b24ea03ba054bf9fcdcde97d54a20ec10ce94d2db251a6
   ena_sha512: 1e7b3f44620e39bc25eb335545be9b937f786480ac4aeebcf88860556db3de67ac01722385a5ca3e91e0632baa8c7e40de470f6d2e872f6ef8abfd2046f3a197
 
   # renovate: datasource=github-releases extractVersion=^v(?<version>.*)$ depName=systemd/systemd
-  systemd_version: 262.2
+  systemd_version: 263
   systemd_sha256: 116432ee9dce9bfef4c7da7963c6de41899ab44197f2876ee99545707a5c7c1f
   systemd_sha512: 111da2e78c999f299c40532a69d5ea7aa564e9f761e889d781777c90f771770767ba5625b79d7b4ae179830b191cae2f80dca85799dd5ad973144e82d0b3735d
 
@@ -106,7 +106,7 @@ vars:
   iptables_sha512: 3aefd76ca60d00f46ba4d6f39cbcfdc60517d03b6714da25dcd67542f6f4eea8d82c4855bdd9124efe18b769f41951772b8340a6eda75b85f8dd52b2289b145b
 
   # renovate: datasource=git-refs versioning=git depName=https://github.com/ipxe/ipxe.git
-  ipxe_ref: 21f9cda4d5fdaa3ccb211bdc1e19ecad391fd6af
+  ipxe_ref: 5368570502b5cc8bd9381ceec03e1c2afe449a34
   ipxe_sha256: e5f1432860090aabc78ca5b963c3978d6ed2e12be121715d51efd5d2012b5583
   ipxe_sha512: af4538b0d5d3382dc9478edb960d3f05defc31f231f37a9a9fae8c5bcea3d888dbb8d1fcd28b94993375f652a121ca8823ff833e7d41f2ef024e9e24c8fcf18f
 
@@ -279,7 +279,7 @@ vars:
   glib_sha512: 349e949f33bf28ba15e70e895e7902f960c17c096495fc046c4a4623e188a52ef5a5aa13d1c2f35d301624aa46327cb2693280b4d628f0546e83c2d9d1f8393b
 
   # renovate: datasource=git-tags extractVersion=^v(?<version>.*)$ depName=https://github.com/qemu/qemu.git
-  qemu_version: 11.1.4
+  qemu_version: 11.2.0
   qemu_sha256: 2ec793f6eb71425797906837e05f7539df2ba580810d5bcfcbb06f2dc9b07458
   qemu_sha512: 40102a009a539f9e7836d7aa9d26a2b31bd796531fd684fc9d8a88aee1cfe3f4ed50e43c4e9fa5968465e3762fbc3e7e946120b4471c32a5941fdd224368cc6b
 
@@ -315,7 +315,7 @@ vars:
   tc_redirect_tap_sha512: 017d01fef1d6cddc2b53d6516acf7c8b61c7864c6c3708e7adaf73c5413f43b1495679249379e7a46de639a24e66643daf659565d0135a61b36246df4edc7936
 
   # renovate: datasource=github-releases extractVersion=^ttkmd-(?<version>.*)$ depName=tenstorrent/tt-kmd
-  tenstorrent_version: 2.12.0
+  tenstorrent_version: 2.13.0
   tenstorrent_sha256: d47d82bc2b1e5183d9c70e46cc534c81f229c6672a161cfe4a582ec4e1ea1340
   tenstorrent_sha512: 88353188ce2f8f24bb62e042d4e69e6236de84b14811ee7519a195289c713b586c17c820bd97dbd70d0101ae577940f37962f59fcb8f5c4bd98a10e394629712
 
@@ -336,7 +336,7 @@ vars:
 
   # NOTE: v4 requires autoconf-archive
   # renovate: datasource=git-tags depName=https://gitlab.com/apparmor/apparmor.git
-  apparmor_version: v3.1.7
+  apparmor_version: v5.0.2
   apparmor_sha256: 64494bd99fa6547a9cbdb4fc6bc732451a02dd19e6eb70eab977b239632151eb
   apparmor_sha512: cfd6b0afb98d4559c16a6a2e23ca16ee9d86325fc6059313df5d3e8feba3d398f96a5754d3880dd2cafb2e7b1a06bd789d62cd36aaf993e46290f6311bb49dac
 
