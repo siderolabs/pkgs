@@ -104,9 +104,9 @@ vars:
   kspp_sha512: 2b40c41ed0347a339053aef61c838b5131dd583fb0d1ac8f3361040361ba868724ad16dfdc13023ff2b0f51f32c0aba605316d5d76f9fc6c1d50d90b4ceedead
 
   # renovate: datasource=git-tags extractVersion=^v(?<version>.*)$ depName=git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
-  linux_version: 6.18.68
-  linux_sha256: 9d7f704852de64d324b3583de3c639762895dfb4a00ef788a7109ac6591e340b
-  linux_sha512: 8eccb06b83c83946289ee274fd0a06127847bc1c25832c14727ca2b1dbf635c3d86ff4944f16c9538426a700c5d15517d60807810616a6deaf154f5495b70628
+  linux_version: 6.18.69
+  linux_sha256: c69bc4aeda5eb41d8b150b2a019b9fdddffb6286c772ff6631a88c1f42c93a04
+  linux_sha512: ab4ad631f8a47aef9c63d03ccdba15fc5e4345ff50a6737b980aefef5cfe048a2ba35a34aa25e1ec3b43d01871ee701a9f100edab4845b5339a3e271e749c21e
 
   # renovate: datasource=git-tags extractVersion=^libaio-(?<version>.*)$ depName=https://pagure.io/libaio.git
   libaio_version: 0.3.113
