@@ -10,9 +10,9 @@ vars:
   RUSTC_IMAGE: ghcr.io/siderolabs/rustc:v1.16.0-alpha.0
 
   # renovate: datasource=github-tags depName=aws-neuron/aws-neuron-driver
-  aws_neuron_driver_version: 2.32.6.0
-  aws_neuron_driver_sha256: c192e040701f00976824be808a7a9b2183627537510ca0c72a6e536f829a2f98
-  aws_neuron_driver_sha512: 2dbcfae7c7ab66045d9529166f0f98bee856a1ad918d1aa0c603ae6948de7bae61ffc64849f63e9362d976ab2ebda883b8ce50dc32ccb948e8b531a3028a888c
+  aws_neuron_driver_version: 2.32.27.0
+  aws_neuron_driver_sha256: 277b60b3a95145127ff598dfd20155502820d21cbe4b3392783596a06ea46c8c
+  aws_neuron_driver_sha512: 532ef43e91239db0e53541ffcb8f74069339e2e63bf3500bd0bcac616d2e7253951e61c05c870d5aa03b4602c560082d406cfdf4f6f547b95e6d4802b871bd9f
 
   # renovate: datasource=github-releases depName=containernetworking/plugins
   cni_version: v1.10.0
@@ -51,9 +51,9 @@ vars:
   e2fsprogs_sha512: 923c1ba52cf48557e190ee936be47ff3e43e4798950499e3c663f0f077470caefbb69ee845ebe1f969b3e7c1bb0c22e507188f1daca24649c54c5843c835b2f9
 
   # renovate: datasource=github-releases extractVersion=^ena_linux_(?<version>.*)$ depName=amzn/amzn-drivers
-  ena_version: 2.18.0
-  ena_sha256: f47f03e2ceb43a9662b24ea03ba054bf9fcdcde97d54a20ec10ce94d2db251a6
-  ena_sha512: 1e7b3f44620e39bc25eb335545be9b937f786480ac4aeebcf88860556db3de67ac01722385a5ca3e91e0632baa8c7e40de470f6d2e872f6ef8abfd2046f3a197
+  ena_version: 2.19.0
+  ena_sha256: 34711e9096a0017b1f7fda45fd30964005830ba8f906710c9ebf3f2483ca398b
+  ena_sha512: c76e5d5cecabcf79c61678ec24b17f77016579ee7a9d947f36fd429878e1909532caca88299342935e9ede6debedacc2f45eb17e824e888be0b9c317a8d38202
 
   # renovate: datasource=github-releases extractVersion=^v(?<version>.*)$ depName=systemd/systemd
   systemd_version: 263
@@ -269,19 +269,19 @@ vars:
   pigz_sha512: ae3d9d593e1645d65f9ab77aa828600c9af4bb30d0a073da7ae3dd805e65b87efaf6a0efb980f2d0168e475ae506eba194547d6479956dabb9d88293a9078a7f
 
   # renovate: datasource=git-refs versioning=git depName=https://github.com/portworx/px-fuse.git
-  px_fuse_ref: d87193e0eeaff563426c79de5dabdedfcbc98633
-  px_fuse_sha256: db627af52fa7b63113488940b9fc2d56b49182de21da49e18b6e470834d2577e
-  px_fuse_sha512: e09ae048eed906e1983810e47cdfbf0c7077597f9632160701df78b5fd76afe4b249e42f65d2ed6088e3ebedb0531c1a5275d73b591c8d8f5a17d461dfde2e54
+  px_fuse_ref: ade24402935aed444937be42becb9f032281cd70
+  px_fuse_sha256: 15e93d50d419e405027a779255e40cddf571e6a72095d5b63897f0504bb8ebeb
+  px_fuse_sha512: 41813537649185d21f9b2bbf7cbc34a0b38252eca0b5df3e561156f1e0022f64701c73322a2461bc5d562f1bfceb5be7419310930b538c5b0a37e9ed11516d47
 
   # renovate: datasource=git-tags depName=https://gitlab.gnome.org/GNOME/glib.git
-  glib_version: 2.91.0
-  glib_sha256: f1bd54b70a58aabd408adf9bb48c5e9e2dfa7894c4c5be26ba508f088a704dcf
-  glib_sha512: 349e949f33bf28ba15e70e895e7902f960c17c096495fc046c4a4623e188a52ef5a5aa13d1c2f35d301624aa46327cb2693280b4d628f0546e83c2d9d1f8393b
+  glib_version: 2.91.1
+  glib_sha256: 11f83dbfc3cad8844e0c00dff2fb011b98209a1289df337eae1b5e0afd68d145
+  glib_sha512: 8e58a5e0e27206ae4ca0e80a1fc4ea9e10a2b91e2fa198a321d8f99dc9030749f8617a6c37d0a6591160e1af391eff0015d7b40dc3e4cd39319fed3a30a6d25a
 
   # renovate: datasource=git-tags extractVersion=^v(?<version>.*)$ depName=https://github.com/qemu/qemu.git
-  qemu_version: 11.1.4
-  qemu_sha256: 2ec793f6eb71425797906837e05f7539df2ba580810d5bcfcbb06f2dc9b07458
-  qemu_sha512: 40102a009a539f9e7836d7aa9d26a2b31bd796531fd684fc9d8a88aee1cfe3f4ed50e43c4e9fa5968465e3762fbc3e7e946120b4471c32a5941fdd224368cc6b
+  qemu_version: 11.2.0
+  qemu_sha256: baae6eac4a6dbeffaff194e23f0fe7f72514480071bb2d0f0e9b70c3b4aaded5
+  qemu_sha512: 81fba40ce491f8f1078a76214936af2e3973cc124264800a26e0dd0b6fb2321e8127fea3e1176dd7b3fdedb109deb06c315e696f711f9496bf9bd9135b574fd1
 
   # renovate: datasource=github-tags depName=opencontainers/runc
   runc_version: v1.6.1
@@ -315,9 +315,9 @@ vars:
   tc_redirect_tap_sha512: 017d01fef1d6cddc2b53d6516acf7c8b61c7864c6c3708e7adaf73c5413f43b1495679249379e7a46de639a24e66643daf659565d0135a61b36246df4edc7936
 
   # renovate: datasource=github-releases extractVersion=^ttkmd-(?<version>.*)$ depName=tenstorrent/tt-kmd
-  tenstorrent_version: 2.12.0
-  tenstorrent_sha256: d47d82bc2b1e5183d9c70e46cc534c81f229c6672a161cfe4a582ec4e1ea1340
-  tenstorrent_sha512: 88353188ce2f8f24bb62e042d4e69e6236de84b14811ee7519a195289c713b586c17c820bd97dbd70d0101ae577940f37962f59fcb8f5c4bd98a10e394629712
+  tenstorrent_version: 2.13.0
+  tenstorrent_sha256: 1313d083dead1b0ee8b84235c05af8c56311b16efa922d3a13639f5f8391f6c9
+  tenstorrent_sha512: 69843e60cf1b2d62807264283c82e8b17fd8c4fe499d663d17bb87072872a7b004c200980d8d21f8a5d887cc67f6af80cf9e2c4a99cdf1e1879fbdf964e2382d
 
   # renovate: datasource=git-refs versioning=git depName=https://github.com/Xilinx/dma_ip_drivers.git
   xdma_driver_ref: a918c5196a09f95756af244a607d543d9dce5bfb
