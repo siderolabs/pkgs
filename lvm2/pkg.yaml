@@ -22,6 +22,9 @@ steps:
         patch -p0 -l < /pkg/patches/fix-stdio-usage.patch
         patch -p0 < /pkg/patches/mlockall-default-config.patch
 
+        # systemd >= 263 exports udev_is_running() from libudev.a, which clashes with lvm2's own symbol when linking lvm.static
+        sed -i 's/\budev_is_running\b/lvm_udev_is_running/g' lib/misc/lvm-wrappers.c lib/misc/lvm-wrappers.h
+
         export PKG_CONFIG_PATH=/usr/lib/pkgconfig
 
         ./configure \

@@ -1,11 +1,11 @@
-# syntax = ghcr.io/siderolabs/bldr:v0.6.5
+# syntax = ghcr.io/siderolabs/bldr:v0.6.6
 
 format: v1alpha2
 
 vars:
   TOOLCHAIN_MUSL_IMAGE: ghcr.io/siderolabs/toolchain-musl:v1.15.0
   TOOLS_PREFIX: ghcr.io/siderolabs/
-  TOOLS_REV: v1.15.0
+  TOOLS_REV: v1.16.0-alpha.0
   LLVM_IMAGE: ghcr.io/siderolabs/llvm
   RUSTC_IMAGE: ghcr.io/siderolabs/rustc:v1.16.0-alpha.0
 
@@ -56,9 +56,9 @@ vars:
   ena_sha512: 1e7b3f44620e39bc25eb335545be9b937f786480ac4aeebcf88860556db3de67ac01722385a5ca3e91e0632baa8c7e40de470f6d2e872f6ef8abfd2046f3a197
 
   # renovate: datasource=github-releases extractVersion=^v(?<version>.*)$ depName=systemd/systemd
-  systemd_version: 262.2
-  systemd_sha256: 116432ee9dce9bfef4c7da7963c6de41899ab44197f2876ee99545707a5c7c1f
-  systemd_sha512: 111da2e78c999f299c40532a69d5ea7aa564e9f761e889d781777c90f771770767ba5625b79d7b4ae179830b191cae2f80dca85799dd5ad973144e82d0b3735d
+  systemd_version: 263
+  systemd_sha256: 0749f85aab882f95d0125077682276e4b3553af9e818ac10a8e16844f46c6851
+  systemd_sha512: 0ae47a48b6a468049a9c457a4aaf2de0790b736bd26aa5cfb49d321d92f21d1cca93669a3a609bc6c9fa99e0f9f7bd8e498955b6552a88f85bc779b497381bd0
 
   # renovate: datasource=github-releases depName=flannel-io/cni-plugin
   flannel_cni_version: v1.10.0-flannel1
@@ -106,9 +106,9 @@ vars:
   iptables_sha512: 3aefd76ca60d00f46ba4d6f39cbcfdc60517d03b6714da25dcd67542f6f4eea8d82c4855bdd9124efe18b769f41951772b8340a6eda75b85f8dd52b2289b145b
 
   # renovate: datasource=git-refs versioning=git depName=https://github.com/ipxe/ipxe.git
-  ipxe_ref: 21f9cda4d5fdaa3ccb211bdc1e19ecad391fd6af
-  ipxe_sha256: e5f1432860090aabc78ca5b963c3978d6ed2e12be121715d51efd5d2012b5583
-  ipxe_sha512: af4538b0d5d3382dc9478edb960d3f05defc31f231f37a9a9fae8c5bcea3d888dbb8d1fcd28b94993375f652a121ca8823ff833e7d41f2ef024e9e24c8fcf18f
+  ipxe_ref: 486841fd375ae5c00b1afab2c68fec7b99a22709
+  ipxe_sha256: 00a0949be2c43313d06ca596e4d5b6692349eac45e5e8ac80cafff8f38832997
+  ipxe_sha512: 628eb4dc26c4b42a55103f2a388709f138604903085b3611dd6a45ca5e4458f94d448611e056d0828a4a247598b96fbcbf6a44c60aaa7b6096cef850ad00e919
 
   # renovate: datasource=git-refs versioning=git depName=https://github.com/a13xp0p0v/kernel-hardening-checker.git
   kspp_ref: b2acfd4f8fba4e91996224b29c992cf83be30904
