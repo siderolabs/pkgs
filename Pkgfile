@@ -20,10 +20,10 @@ vars:
   cni_sha512: 4bb740af43b40a233b030212f5a04a61ffa5a649c55d76b4e25ab063e10b4ca888e4c5938ea39dc13cf3cf474fe0a49074e1372aa8b962ce5207e8629eff6bde
 
   # renovate: datasource=github-tags depName=containerd/containerd
-  containerd_version: v2.3.8
-  containerd_ref: 016b29729935b9c36a2c20a88ec3a648f8550e2f
-  containerd_sha256: e57da2563c8cc40134cf0123c1acfa50eac33f564159baef1e0e3603f9280191
-  containerd_sha512: 5303fffe7bb381c82459eb713a6ebd0563c91cabf7a65857c534ab86909ea707eea29dcf172ca319e2c2d041212f5ad70273e1024fc4f55949c4eb6505f8a6cc
+  containerd_version: v2.3.9
+  containerd_ref: 8a49e16a35e363c2e9887bbaa8a6f8916e4923ef
+  containerd_sha256: 66ead70babe1c9158bea8b89f329f6b049b854c88b20cd206018bc333f85863d
+  containerd_sha512: 8efa622fb49b6f22fe2958299b0d830e8fb5acfea57e6a1e8baba1e4ded5c9db16584a14f34308e0863bd26661d1cb9f3283ce28778f7e95a410f15cebc1ec42
 
   # renovate: datasource=github-tags depName=kdave/btrfs-progs
   btrfsprogs_version: 6.19.1
