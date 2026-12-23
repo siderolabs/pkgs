@@ -1,0 +1,64 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nicolai Buchwitz <nb@tipi-net.de>
+Date: Sat, 7 Nov 2026 21:58:47 +0100
+Subject: [PATCH] net: macb: credit unsent frames to BQL in
+ macb_tx_error_task()
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+commit 7b42f4a88e76df58b90760cd5292bd90c26293eb upstream.
+
+The frames dropped on a TX error are never returned to BQL. Each error
+shrinks the BQL budget for good until the queue stops with an empty
+ring.
+
+netdev_tx_reset_queue() is not safe here as the task runs without
+tx_ptr_lock, so macb_start_xmit() may still be queueing.
+
+Cc: stable+noautosel@kernel.org # not seen in real life
+Fixes: e6a532185daa ("net: cadence: macb: Implement BQL")
+Signed-off-by: Nicolai Buchwitz <nb@tipi-net.de>
+Reviewed-by: Théo Lebrun <theo.lebrun@bootlin.com>
+Link: https://patch.msgid.link/20261107-nb-macb-tx-error-task-net-v1-1-a2aac5d64d52@tipi-net.de
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Nicolai Buchwitz <nb@tipi-net.de>
+
+[pkgs: use bp->netdev->stats, as the rest of the driver does since 7.2.]
+---
+ drivers/net/ethernet/cadence/macb_main.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cadence/macb_main.c
+index 825552e..ea8f3cc 100644
+--- a/drivers/net/ethernet/cadence/macb_main.c
++++ b/drivers/net/ethernet/cadence/macb_main.c
+@@ -1323,10 +1323,8 @@ static void macb_tx_error_task(struct work_struct *work)
+ 					    skb->data);
+ 				bp->netdev->stats.tx_packets++;
+ 				queue->stats.tx_packets++;
+-				packets++;
+-				bp->netdev->stats.tx_bytes += skb->len - tx_skb->fcs_len;
+-				queue->stats.tx_bytes += skb->len - tx_skb->fcs_len;
+-				bytes += skb->len;
++				bp->netdev->stats.tx_bytes += skb->len;
++				queue->stats.tx_bytes += skb->len;
+ 			}
+ 		} else {
+ 			/* "Buffers exhausted mid-frame" errors may only happen
+@@ -1340,6 +1338,12 @@ static void macb_tx_error_task(struct work_struct *work)
+ 			desc->ctrl = ctrl | MACB_BIT(TX_USED);
+ 		}
+ 
++		/* BQL has to see every frame leaving the ring, sent or not */
++		if (skb) {
++			packets++;
++			bytes += skb->len;
++		}
++
+ 		macb_tx_unmap(bp, tx_skb, 0);
+ 	}
+ 
+-- 
+2.56.1
+
