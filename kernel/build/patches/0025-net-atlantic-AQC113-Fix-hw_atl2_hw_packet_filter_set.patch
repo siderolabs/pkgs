@@ -1,0 +1,122 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Janne Grunau <j@jannau.net>
+Date: Thu, 17 Dec 2026 12:22:24 +0100
+Subject: [PATCH] net: atlantic: AQC113: Fix hw_atl2_hw_packet_filter_set for
+ L2 filter base index > 0
+
+hw_atl2_hw_packet_filter_set() wraps hw_atl_b0_hw_packet_filter_set()
+which has no concept of `l2_filters_base_index` and enables/disables
+filters from `HW_ATL_B0_MAC_MIN` (1) to `HW_ATL_B0_MAC_MAX` (33). After
+commit 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART, L2 filter
+slot, MAC address") this may result in disabling filters set in
+hw_atl2.c including the l2 filter for the MAC address.
+When `l2_filters_base_index` is much larger than 0 (like 9 on AQC113s
+used in Apple silicon Macs) this results in all network traffic filtered
+out.
+
+Factor the multicast filter and promiscuous mode config out of
+hw_atl_b0_hw_packet_filter_set() and call it from both atl_b0 and atl2
+hw_packet_filter_set ops. hw_atl2_hw_packet_filter_set() handles the
+non-zero and limited number of L2 filters complexity on its own.
+
+Fixes: 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART, L2 filter slot, MAC address")
+Cc: stable@vger.kernel.org
+Signed-off-by: Janne Grunau <j@jannau.net>
+---
+ .../aquantia/atlantic/hw_atl/hw_atl_b0.c      | 17 +++++++++++-----
+ .../aquantia/atlantic/hw_atl/hw_atl_b0.h      |  4 ++--
+ .../aquantia/atlantic/hw_atl2/hw_atl2.c       | 20 ++++++++++++++++++-
+ 3 files changed, 33 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
+index 3d47fc4..6729502 100644
+--- a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
++++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
+@@ -1039,11 +1039,10 @@ int hw_atl_b0_hw_irq_read(struct aq_hw_s *self, u64 *mask)
+ 
+ #define IS_FILTER_ENABLED(_F_) ((packet_filter & (_F_)) ? 1U : 0U)
+ 
+-int hw_atl_b0_hw_packet_filter_set(struct aq_hw_s *self,
+-				   unsigned int packet_filter)
++void hw_atl_b0_hw_packet_filter_set_mc(struct aq_hw_s *self,
++				       unsigned int packet_filter)
+ {
+ 	struct aq_nic_cfg_s *cfg = self->aq_nic_cfg;
+-	unsigned int i = 0U;
+ 	u32 vlan_promisc;
+ 	u32 l2_promisc;
+ 
+@@ -1064,7 +1063,17 @@ int hw_atl_b0_hw_packet_filter_set(struct aq_hw_s *self,
+ 					      IS_FILTER_ENABLED(IFF_MULTICAST));
+ 
+ 	hw_atl_rpfl2broadcast_en_set(self, IS_FILTER_ENABLED(IFF_BROADCAST));
++}
++
++#undef IS_FILTER_ENABLED
++
++static int hw_atl_b0_hw_packet_filter_set(struct aq_hw_s *self,
++					  unsigned int packet_filter)
++{
++	struct aq_nic_cfg_s *cfg = self->aq_nic_cfg;
++	unsigned int i;
+ 
++	hw_atl_b0_hw_packet_filter_set_mc(self, packet_filter);
+ 
+ 	for (i = HW_ATL_B0_MAC_MIN; i < HW_ATL_B0_MAC_MAX; ++i)
+ 		hw_atl_rpfl2_uc_flr_en_set(self,
+@@ -1075,8 +1084,6 @@ int hw_atl_b0_hw_packet_filter_set(struct aq_hw_s *self,
+ 	return aq_hw_err_from_flags(self);
+ }
+ 
+-#undef IS_FILTER_ENABLED
+-
+ static int hw_atl_b0_hw_multicast_list_set(struct aq_hw_s *self,
+ 					   u8 ar_mac
+ 					   [AQ_HW_MULTICAST_ADDRESS_MAX]
+diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.h b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.h
+index 5298846..ef53c40 100644
+--- a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.h
++++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.h
+@@ -69,7 +69,7 @@ int hw_atl_b0_hw_irq_enable(struct aq_hw_s *self, u64 mask);
+ int hw_atl_b0_hw_irq_disable(struct aq_hw_s *self, u64 mask);
+ int hw_atl_b0_hw_irq_read(struct aq_hw_s *self, u64 *mask);
+ 
+-int hw_atl_b0_hw_packet_filter_set(struct aq_hw_s *self,
+-				   unsigned int packet_filter);
++void hw_atl_b0_hw_packet_filter_set_mc(struct aq_hw_s *self,
++				       unsigned int packet_filter);
+ 
+ #endif /* HW_ATL_B0_H */
+diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c b/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
+index 16cac2b..836e036 100644
+--- a/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
++++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
+@@ -761,9 +761,27 @@ static int hw_atl2_hw_ring_tx_init(struct aq_hw_s *self,
+ static int hw_atl2_hw_packet_filter_set(struct aq_hw_s *self,
+ 					unsigned int packet_filter)
+ {
++	struct aq_nic_cfg_s *cfg = self->aq_nic_cfg;
++	struct hw_atl2_priv *priv = self->priv;
++	unsigned int num_l2_filters, i;
++	u32 base_location;
++
+ 	hw_atl2_hw_new_rx_filter_promisc(self, IS_FILTER_ENABLED(IFF_PROMISC));
+ 
+-	return hw_atl_b0_hw_packet_filter_set(self, packet_filter);
++	hw_atl_b0_hw_packet_filter_set_mc(self, packet_filter);
++
++	base_location = priv->l2_filters_base_index + 1;
++	num_l2_filters = min_t(unsigned int,
++			       HW_ATL2_MAC_MAX - base_location,
++			       priv->l2_filter_count - 1);
++
++	for (i = 0; i < num_l2_filters; ++i)
++		hw_atl_rpfl2_uc_flr_en_set(self,
++					   (cfg->is_mc_list_enabled &&
++					    (i < cfg->mc_list_count)) ?
++					   1U : 0U, base_location + i);
++
++	return aq_hw_err_from_flags(self);
+ }
+ 
+ #undef IS_FILTER_ENABLED

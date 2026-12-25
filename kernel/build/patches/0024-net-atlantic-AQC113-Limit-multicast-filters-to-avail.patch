@@ -1,0 +1,131 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Janne Grunau <j@jannau.net>
+Date: Thu, 17 Dec 2026 12:22:23 +0100
+Subject: [PATCH] net: atlantic: AQC113: Limit multicast filters to available
+ slots
+
+Since commit 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART,
+L2 filter slot, MAC address") hw_atl2_hw_multicast_list_set() uses L2
+filter slots based on the firmware-assigned L2 filter base index.
+On Apple silicon systems with AQC113 the firmware returns
+`l2_filters_base_index = 9` and `l2_filter_count = 29` which is
+less than AQ_HW_MULTICAST_ADDRESS_MAX (32).
+Add multicast_address_max to struct aq_hw_s and initialize it in
+aq_hw_ops.hw_reset(). hw_atl_a0 and hw_atl_b0 set it to
+AQ_HW_MULTICAST_ADDRESS_MAX and hw_atl2 derives it from the number of
+available L2 filter slots limited to the same
+AQ_HW_MULTICAST_ADDRESS_MAX.
+If the number of unicast and/or multicast addresses exceeds the
+available L2 filter slots the packet filter is configured to IFF_PROMISC
+and/or IFF_ALLMULTI.
+Update count check in hw_atl2_hw_multicast_list_set() to
+l2_filter_count as well.
+
+Fixes: 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART, L2 filter slot, MAC address")
+Cc: stable@vger.kernel.org
+Signed-off-by: Janne Grunau <j@jannau.net>
+---
+ drivers/net/ethernet/aquantia/atlantic/aq_hw.h            | 1 +
+ drivers/net/ethernet/aquantia/atlantic/aq_nic.c           | 7 ++++---
+ drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c | 1 +
+ drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c | 1 +
+ drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c  | 4 +++-
+ 5 files changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_hw.h b/drivers/net/ethernet/aquantia/atlantic/aq_hw.h
+index 338c956..2b1b659 100644
+--- a/drivers/net/ethernet/aquantia/atlantic/aq_hw.h
++++ b/drivers/net/ethernet/aquantia/atlantic/aq_hw.h
+@@ -215,6 +215,7 @@ struct aq_hw_s {
+ 	struct hw_atl_utils_fw_rpc rpc;
+ 	s64 ptp_clk_offset;
+ 	s8 clk_select;
++	u8 multicast_address_max;
+ 	u16 phy_id;
+ 	void *priv;
+ };
+diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_nic.c b/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
+index 01792f7..b1bccb6 100644
+--- a/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
++++ b/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
+@@ -972,6 +972,7 @@ err_exit:
+ 
+ int aq_nic_set_multicast_list(struct aq_nic_s *self, struct net_device *ndev)
+ {
++	unsigned int mc_address_max = self->aq_hw->multicast_address_max;
+ 	const struct aq_hw_ops *hw_ops = self->aq_hw_ops;
+ 	struct aq_nic_cfg_s *cfg = &self->aq_nic_cfg;
+ 	unsigned int packet_filter = ndev->flags;
+@@ -980,7 +981,7 @@ int aq_nic_set_multicast_list(struct aq_nic_s *self, struct net_device *ndev)
+ 	int err = 0;
+ 
+ 	self->mc_list.count = 0;
+-	if (netdev_uc_count(ndev) > AQ_HW_MULTICAST_ADDRESS_MAX) {
++	if (netdev_uc_count(ndev) > mc_address_max) {
+ 		packet_filter |= IFF_PROMISC;
+ 	} else {
+ 		netdev_for_each_uc_addr(ha, ndev) {
+@@ -990,7 +991,7 @@ int aq_nic_set_multicast_list(struct aq_nic_s *self, struct net_device *ndev)
+ 
+ 	cfg->is_mc_list_enabled = !!(packet_filter & IFF_MULTICAST);
+ 	if (cfg->is_mc_list_enabled) {
+-		if (i + netdev_mc_count(ndev) > AQ_HW_MULTICAST_ADDRESS_MAX) {
++		if (i + netdev_mc_count(ndev) > mc_address_max) {
+ 			packet_filter |= IFF_ALLMULTI;
+ 		} else {
+ 			netdev_for_each_mc_addr(ha, ndev) {
+@@ -1000,7 +1001,7 @@ int aq_nic_set_multicast_list(struct aq_nic_s *self, struct net_device *ndev)
+ 		}
+ 	}
+ 
+-	if (i > 0 && i <= AQ_HW_MULTICAST_ADDRESS_MAX) {
++	if (i > 0 && i <= mc_address_max) {
+ 		self->mc_list.count = i;
+ 		err = hw_ops->hw_multicast_list_set(self->aq_hw,
+ 						    self->mc_list.ar,
+diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c
+index 8de2cdd..b1370d7 100644
+--- a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c
++++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c
+@@ -113,6 +113,7 @@ static int hw_atl_a0_hw_reset(struct aq_hw_s *self)
+ 	if (err < 0)
+ 		goto err_exit;
+ 
++	self->multicast_address_max = AQ_HW_MULTICAST_ADDRESS_MAX;
+ 	self->aq_fw_ops->set_state(self, MPI_RESET);
+ 
+ 	err = aq_hw_err_from_flags(self);
+diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
+index 6c25ad2..3d47fc4 100644
+--- a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
++++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
+@@ -120,6 +120,7 @@ static int hw_atl_b0_hw_reset(struct aq_hw_s *self)
+ 	if (err)
+ 		return err;
+ 
++	self->multicast_address_max = AQ_HW_MULTICAST_ADDRESS_MAX;
+ 	self->aq_fw_ops->set_state(self, MPI_RESET);
+ 
+ 	err = aq_hw_err_from_flags(self);
+diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c b/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
+index 25dd715..16cac2b 100644
+--- a/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
++++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
+@@ -162,6 +162,8 @@ static int hw_atl2_hw_reset(struct aq_hw_s *self)
+ 				   aq_utils_obj_test(&self->flags, AQ_HW_PTP_AVAILABLE) ?
+ 				   1 : 0);
+ 
++	self->multicast_address_max = min(priv->l2_filter_count - 1,
++					  AQ_HW_MULTICAST_ADDRESS_MAX);
+ 	self->aq_fw_ops->set_state(self, MPI_RESET);
+ 
+ 	err = aq_hw_err_from_flags(self);
+@@ -777,7 +779,7 @@ static int hw_atl2_hw_multicast_list_set(struct aq_hw_s *self,
+ 	struct aq_nic_cfg_s *cfg = self->aq_nic_cfg;
+ 	int err = 0;
+ 
+-	if (count > (HW_ATL2_MAC_MAX - HW_ATL2_MAC_MIN)) {
++	if (count > (priv->l2_filter_count - 1)) {
+ 		err = -EBADRQC;
+ 		goto err_exit;
+ 	}
