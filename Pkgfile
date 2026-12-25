@@ -116,9 +116,9 @@ vars:
   kspp_sha512: 55f35ce46a0d44746780b9e47fef0d6383096ef519686022afdfdaae571a7d8749c02f45a0c6e9f07c36a4e8f51dc05b4e49131354eab8c892fc2690274face4
 
   # renovate: datasource=git-tags extractVersion=^v(?<version>.*)$ depName=git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
-  linux_version: 7.3.10
-  linux_sha256: 42d0e97a7573f377b98f372b69a71c4e7551c9694937917134f076d4961030a1
-  linux_sha512: abf9988822e7d719363b27f25a002a59fd236eeec856c94d91ec146657772aa82a8e3ab1ebabfffe300e0307c22b16c209830f29fe702082c2725bc3075fde50
+  linux_version: 7.3.11
+  linux_sha256: 8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e
+  linux_sha512: 81399888aa696b1010dbd496b0cf661354e56a70798529b4c7e83da28970c4f01703880fef7ae3d41d14154c2a9aded5bb2efaa6be0064b7a330a90ddcd6efd4
 
   # renovate: datasource=git-tags extractVersion=^libaio-(?<version>.*)$ depName=https://pagure.io/libaio.git
   libaio_version: 0.3.113
@@ -126,9 +126,9 @@ vars:
   libaio_sha512: 65c30a102433bf8386581b03fc706d84bd341be249fbdee11a032b237a7b239e8c27413504fef15e2797b1acd67f752526637005889590ecb380e2e120ab0b71
 
   # renovate: datasource=github-releases extractVersion=^v(?<version>.*)$ depName=libarchive/libarchive
-  libarchive_version: 3.8.11
-  libarchive_sha256: a3dc0872b1b39da34dc18ef1b944f0f11ffd37425d70ae04be679279f1cf43d2
-  libarchive_sha512: 7e9145c51d389ae5fa4e64c9a791dcbe4960ae064ebefa40d73d6079180af17795d7d0f9dffc939f9d050b9be2669f45115bb89a9466f43617e731edab57ccf1
+  libarchive_version: 3.8.12
+  libarchive_sha256: eee4c0cd98fd69ca77fa1d8aaca8fc5ecbb93551f3f577ab4fa81cee86faa950
+  libarchive_sha512: 65fc43dfa70a26f07d06c647d5e01f64969c7ae88d80c7e098919562e8dcfa32fd8538aeed18e3e421d5cc73862984acd245cdfbbe2a4b3f29699bb4a1c35d47
 
   # renovate: datasource=git-tags extractVersion=^v(?<version>.*)$ depName=git://git.savannah.gnu.org/attr.git
   libattr_version: 2.6.0
