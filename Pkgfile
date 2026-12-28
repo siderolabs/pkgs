@@ -20,8 +20,8 @@ vars:
   cni_sha512: 4bb740af43b40a233b030212f5a04a61ffa5a649c55d76b4e25ab063e10b4ca888e4c5938ea39dc13cf3cf474fe0a49074e1372aa8b962ce5207e8629eff6bde
 
   # renovate: datasource=github-tags depName=containerd/containerd
-  containerd_version: v2.3.9
-  containerd_ref: 8a49e16a35e363c2e9887bbaa8a6f8916e4923ef
+  containerd_version: v2.4.4
+  containerd_ref: 575b6ec1f834632945ce544c157809932e75af95
   containerd_sha256: 66ead70babe1c9158bea8b89f329f6b049b854c88b20cd206018bc333f85863d
   containerd_sha512: 8efa622fb49b6f22fe2958299b0d830e8fb5acfea57e6a1e8baba1e4ded5c9db16584a14f34308e0863bd26661d1cb9f3283ce28778f7e95a410f15cebc1ec42
 
@@ -51,7 +51,7 @@ vars:
   e2fsprogs_sha512: 923c1ba52cf48557e190ee936be47ff3e43e4798950499e3c663f0f077470caefbb69ee845ebe1f969b3e7c1bb0c22e507188f1daca24649c54c5843c835b2f9
 
   # renovate: datasource=github-releases extractVersion=^ena_linux_(?<version>.*)$ depName=amzn/amzn-drivers
-  ena_version: 2.19.0
+  ena_version: 3.0.0
   ena_sha256: 34711e9096a0017b1f7fda45fd30964005830ba8f906710c9ebf3f2483ca398b
   ena_sha512: c76e5d5cecabcf79c61678ec24b17f77016579ee7a9d947f36fd429878e1909532caca88299342935e9ede6debedacc2f45eb17e824e888be0b9c317a8d38202
 
@@ -106,7 +106,7 @@ vars:
   iptables_sha512: 3aefd76ca60d00f46ba4d6f39cbcfdc60517d03b6714da25dcd67542f6f4eea8d82c4855bdd9124efe18b769f41951772b8340a6eda75b85f8dd52b2289b145b
 
   # renovate: datasource=git-refs versioning=git depName=https://github.com/ipxe/ipxe.git
-  ipxe_ref: 486841fd375ae5c00b1afab2c68fec7b99a22709
+  ipxe_ref: 8a310fe62dba99269ce4e73e4f4b2f2ae9f8e83b
   ipxe_sha256: 00a0949be2c43313d06ca596e4d5b6692349eac45e5e8ac80cafff8f38832997
   ipxe_sha512: 628eb4dc26c4b42a55103f2a388709f138604903085b3611dd6a45ca5e4458f94d448611e056d0828a4a247598b96fbcbf6a44c60aaa7b6096cef850ad00e919
 
@@ -213,7 +213,7 @@ vars:
   liburcu_sha512: d5c0496fc2cd74c7fdf1b4ccbcd72012436bfbcb87ba167de42a9a8080ec0c01ee9c4f03948b13c6400b32fd3c4e3aaf62d6c35f7f223e7e0eb180608baf54d8
 
   # renovate: datasource=git-tags depName=git://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
-  linux_firmware_version: 20261124
+  linux_firmware_version: 20261224
   linux_firmware_sha256: 2bc15eee320f92faa27f7587edd018b8d316d663e08dc49d84c7367e625add3a
   linux_firmware_sha512: 83b2135e9bce7ccd9c5ffa26b183ca096f1c148986b27e6ecb9ff850de9274f7829e802c540845797caf3031982ba58b9875d23268e062e95d4877368cbf7866
 
@@ -336,7 +336,7 @@ vars:
 
   # NOTE: v4 requires autoconf-archive
   # renovate: datasource=git-tags depName=https://gitlab.com/apparmor/apparmor.git
-  apparmor_version: v3.1.7
+  apparmor_version: v5.0.2
   apparmor_sha256: 64494bd99fa6547a9cbdb4fc6bc732451a02dd19e6eb70eab977b239632151eb
   apparmor_sha512: cfd6b0afb98d4559c16a6a2e23ca16ee9d86325fc6059313df5d3e8feba3d398f96a5754d3880dd2cafb2e7b1a06bd789d62cd36aaf993e46290f6311bb49dac
 
